@@ -1,0 +1,50 @@
+{
+  "stream": "my-catalogue",
+  "supersedes": null,
+  "status": "active",
+  "declarant": {
+    "name": "Example Songs Ltd",
+    "role": "publisher",
+    "identifiers": [{"scheme": "ipi_name", "value": "00987654321"}]
+  },
+  "issuer_name": "Example Issuer",
+  "territories": ["world"],
+  "catalog_default_uses": {
+    "UseForDataMining": "reserved",
+    "UseForTrainingGenerativeAI": "reserved",
+    "UseForTrainingNonGenerativeAI": "not_stated"
+  },
+  "licensing_route": {"enquiries": "direct", "contact": "licensing@example.com"},
+  "attestations": [
+    {"type": "email_domain", "value": "example.com", "checked_at": "2026-11-20"}
+  ],
+  "works": [
+    {
+      "title": "Harbour Lights",
+      "iswc": "T0345246801",
+      "components": ["music", "lyrics"],
+      "embodied_in_isrcs": ["GBABC2600001"],
+      "uses": {
+        "UseForDataMining": "reserved",
+        "UseForTrainingGenerativeAI": "reserved",
+        "UseForTrainingNonGenerativeAI": "reserved"
+      },
+      "writers": [
+        {"name": "A. Writer", "ipi_name": "00123456789", "role": "composer"}
+      ]
+    },
+    {
+      "title": "Écoute la pluie",
+      "iswc": null,
+      "local_id": "ecoute-la-pluie",
+      "components": ["music"],
+      "embodied_in_isrcs": [],
+      "uses": {
+        "UseForDataMining": "not_stated",
+        "UseForTrainingGenerativeAI": "not_stated",
+        "UseForTrainingNonGenerativeAI": "not_stated"
+      },
+      "licensing_route": {"enquiries": "via_society", "society": "PRS for Music"}
+    }
+  ]
+}

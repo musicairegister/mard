@@ -1,0 +1,103 @@
+{
+  "declaration": {
+    "attestations": [
+      {
+        "checked_at": "2026-12-10",
+        "type": "email_domain",
+        "value": "example.com"
+      },
+      {
+        "checked_at": "2026-12-10",
+        "details": {
+          "received_by": "fetched by the issuer from the society",
+          "society": "Example Society",
+          "works_acknowledged": 1
+        },
+        "type": "society_acknowledgement",
+        "value": "Example Society"
+      }
+    ],
+    "authority": {
+      "territories": [
+        "GB",
+        "IE"
+      ]
+    },
+    "catalog_default": {
+      "confirmed_at": "2026-12-10T11:58:00Z",
+      "uses": {
+        "UseForDataMining": "reserved",
+        "UseForTrainingGenerativeAI": "reserved",
+        "UseForTrainingNonGenerativeAI": "not_stated"
+      }
+    },
+    "declarant": {
+      "identifiers": [
+        {
+          "scheme": "ipi_name",
+          "value": "00987654321"
+        }
+      ],
+      "name": "Example Songs Ltd",
+      "role": "publisher"
+    },
+    "declaration_id": "00000000-0000-4000-8000-000000000002",
+    "declared_at": "2026-12-10T12:00:00Z",
+    "format": "mard/0.2",
+    "issuer": {
+      "name": "Example Issuer (test key)",
+      "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+    },
+    "licensing_route": {
+      "contact": "licensing@example.com",
+      "enquiries": "direct"
+    },
+    "status": "active",
+    "stream": "example-stream-two",
+    "supersedes": "00000000-0000-4000-8000-000000000003",
+    "works_commitment": {
+      "root": "5f0098483b5a909f0f0960ee287184ba1d1d5c1ca18846043c36c6cf3d84dc72",
+      "tree": "rfc6962-sha256",
+      "work_count": 1
+    }
+  },
+  "format": "mard-bundle/0.2",
+  "issuer_key": {
+    "algorithm": "ed25519",
+    "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+    "holder": "Example test issuer key (not a real issuer's)",
+    "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+    "valid_from": "2026-01-01"
+  },
+  "signature": "l/ifCs9Ubojvc6pcMSLENmOY0DQ2HelnxkHazZwSmm1sf0BbuHQzuVpVKkrySJ/nRQv7He3ai2L8BM6RUZMbCg==",
+  "timestamps": [
+    {
+      "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIpdfmN3j5WSUDGPOP0c+1xxIYENp7rGffycTENmMfDDrwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+      "type": "opentimestamps"
+    }
+  ],
+  "works": [
+    {
+      "salt": "f21939f2917e7b8db97927ade9a92c01",
+      "sort_key": "iswc:T0000000032",
+      "work": {
+        "components": [
+          "music",
+          "lyrics"
+        ],
+        "embodied_in_isrcs": [],
+        "iswc": "T0000000032",
+        "licensing_route": {
+          "enquiries": "closed"
+        },
+        "title": "Quiet Hours",
+        "uses": {
+          "UseForDataMining": "reserved",
+          "UseForTrainingGenerativeAI": "reserved",
+          "UseForTrainingNonGenerativeAI": "reserved"
+        },
+        "writers_commitment": null
+      }
+    }
+  ]
+}

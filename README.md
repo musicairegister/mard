@@ -1,0 +1,153 @@
+# MARD: Music AI Rights Declaration (version 0.2)
+
+MARD is a small open file format. In a MARD file a rights holder says how their musical
+works may be used for AI training and data mining, an issuer signs what they said, and a
+timestamp shows when the signed file existed. Anyone can check a file with the tools
+here, without asking the issuer or anyone else.
+
+The Music AI Register (musicairegister.org) is one place MARD files are kept. The format
+does not depend on it: anyone may issue, host and check MARD files.
+
+## What a declaration is, and is not
+
+A declaration is **dated evidence of a public, machine-readable reservation of rights**.
+
+- It does not stop anyone training a model.
+- Its legal effect on a party who never looked at it is untested.
+- A reserved use is reserved against unlicensed use. It does not override a licence
+  granted by the declarant, or by a society acting within its mandate.
+- The signature is the issuer's, over what the declarant said. It does not say the
+  declarant owns the works. Anything the issuer checked about the declarant is listed
+  in the file as an attestation, each proving one thing.
+- Finding nothing declared for a work is not clearance to use it.
+
+## What a file says
+
+| Part | What it is |
+|---|---|
+| The declarant | A name and, where stated, a role (publisher, writer, administrator, agent for members) and IPI name numbers. Their own statement. A role is never assumed |
+| The blanket statement | For each of three uses, `reserved` or `not_stated`, covering every work the declarant controls in the stated territories, including works not listed and works written later. Complete on its own |
+| Who handles licence requests | `closed`, `direct` with a contact, or `via_society`. Separate from the reservation, and not an offer |
+| Works | Optional. Only works with something declared: title, ISWC, whether the music, the lyrics or both are covered, and ISRCs of recordings to help matching (claiming nothing over a recording). **Writers are never named**; each work carries only a salted hash of its writers list |
+| Attestations | What the issuer checked, such as the email domain the declarant confirmed from, each with a one-line summary and optional details |
+| Text | No name, title or contact may hold a control character, a line break or a character that changes the direction text is shown in, so no file can add lines to a checker's report or show a name reversed |
+| The stream | An identifier shared by all of a declarant's declarations through one issuer. A later declaration replaces an earlier one; a withdrawn one declares nothing |
+
+The three uses are the DDEX allowed value set 12 `UseType` names, word for word:
+
+| Name | Meaning |
+|---|---|
+| `UseForDataMining` | Text and data mining of the works |
+| `UseForTrainingGenerativeAI` | Training AI that generates music or other content |
+| `UseForTrainingNonGenerativeAI` | Training AI that does not generate, such as recommendation or identification |
+
+In the EU, a reserved use is a rights holder's reservation under Article 4(3) of the
+Digital Single Market Directive.
+
+## The files here
+
+| File | For |
+|---|---|
+| `SPEC.md` | The specification. Everything a second implementation needs |
+| `schema.json` | JSON Schema for a bundle and a proof |
+| `check.html` | Checks a file in your browser, with nothing installed |
+| `verify.py` | Checks a file from the command line (with `report.py`, what it prints, and `ots.py`, which reads a timestamp proof) |
+| `sign.py` | A reference signer: issue declarations with your own key |
+| `prove.py` | Cuts a proof about one work out of a bundle |
+| `mard/` | The format as a small Python library, used by the three tools |
+| `examples/` | Example files, signed with the test key in `examples/test-keys/` |
+| `vectors/` | Test vectors: values every implementation must reproduce, and files every checker must refuse |
+| `keys/` | The default list of trusted issuer keys |
+
+## Checking a file
+
+**In a browser.** Open `check.html` and choose the file. The page says where it was
+loaded from and how to check the page itself. It sends nothing anywhere.
+
+**On the command line** (Python 3.11 or later):
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python verify.py examples/reserved.json --trusted-keys examples/test-keys
+```
+
+The checker confirms that:
+
+1. the file follows the format;
+2. the signature is by the key the file names, and that key is on your list of trusted
+   issuer keys (`keys/` by default; `--trusted-keys` for your own list). This is decided
+   first. Anyone can sign a file that names any declarant, so for a key that is not on
+   your list the checker reports nothing as passed and does not show what the file
+   says. The issuer it names is the holder on your own list;
+3. the works in the file are exactly the ones the signed declaration commits to;
+4. each timestamp proof is for this signed declaration, and, with
+   `--bitcoin-explorer` (an `https` address), that the Bitcoin block it names does commit to it. It then
+   reports the time the file is proven to have existed by. That time is usually some
+   hours after the stated one; this is expected and is not a failure;
+5. if the issuer has retired the signing key, that a timestamp dates the file before
+   the retirement.
+
+It always says that it has **not checked whether a later declaration replaced this
+one**. A file cannot show that it is the latest.
+
+Exit code 0 means every check passed; 1 means a check failed; 3 means nothing failed
+but something could not be checked, such as a timestamp still waiting for Bitcoin.
+
+**With tools the issuer does not run.** `python verify.py FILE --export DIR` (or the
+buttons in `check.html`) saves the exact signed declaration file and its OpenTimestamps
+proof. Drop both on opentimestamps.org to check the timestamp there.
+
+## One work, without the rest
+
+The signed declaration carries a single hash for all its works (a sorted, salted Merkle
+tree). So the holder of a bundle can show that one work is listed, or that a work is
+not, without showing any other work's contents:
+
+```bash
+python prove.py examples/reserved.json iswc:T0345246801 --out proof.json
+```
+
+```bash
+python verify.py proof.json --trusted-keys examples/test-keys
+```
+
+A proof that a work is not listed shows only the sort keys and hashes of its two
+neighbours. It is not clearance: a blanket statement still covers a work that is not
+listed.
+
+## Issuing with your own key
+
+```bash
+python sign.py keygen --holder "Example Songs Ltd" --out my-key
+```
+
+```bash
+python sign.py sign examples/sign-input.json --key my-key/issuer-key.pem --key-record my-key/<fingerprint>.json --out declaration.json
+```
+
+`sign.py` then says how to timestamp the signed file with any OpenTimestamps tool and
+attach the proof. Keep `issuer-key.pem` private. A reader will accept your declarations
+once your key record (the `.json` file `keygen` wrote) is on their list of trusted keys.
+If a list of writers was given, `sign.py` writes it with its salts to a separate file
+that must stay private: showing it later proves what the list was.
+
+## Who issues
+
+Anyone, with the signer above. The first issuer is TrackForge, whose CWR Workspace lets
+a rights holder sign a declaration of the settings they have confirmed there; its key
+is the one in `keys/`. An issuer says what it checks before it signs, and lists it in
+each file as attestations. Where a file carries none, the issuer checked nothing about
+the declarant.
+
+## Version
+
+0.2 replaces the 0.1 draft (`trackforge-ai-rights-declaration/0.1`), which these tools
+do not read. `SPEC.md` section 12 lists what changed.
+
+## Licence
+
+Apache License 2.0: see `LICENSE`. It covers the specification, the schema, the examples
+and the tools.

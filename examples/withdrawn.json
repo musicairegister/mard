@@ -1,0 +1,55 @@
+{
+  "declaration": {
+    "attestations": [],
+    "authority": {
+      "territories": [
+        "world"
+      ]
+    },
+    "catalog_default": null,
+    "declarant": {
+      "identifiers": [
+        {
+          "scheme": "ipi_name",
+          "value": "00987654321"
+        }
+      ],
+      "name": "Example Songs Ltd",
+      "role": "publisher"
+    },
+    "declaration_id": "00000000-0000-4000-8000-000000000004",
+    "declared_at": "2026-12-10T12:00:00Z",
+    "format": "mard/0.2",
+    "issuer": {
+      "name": "Example Issuer (test key)",
+      "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+    },
+    "licensing_route": {
+      "enquiries": "closed"
+    },
+    "status": "withdrawn",
+    "stream": "example-stream-two",
+    "supersedes": "00000000-0000-4000-8000-000000000002",
+    "works_commitment": {
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tree": "rfc6962-sha256",
+      "work_count": 0
+    }
+  },
+  "format": "mard-bundle/0.2",
+  "issuer_key": {
+    "algorithm": "ed25519",
+    "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+    "holder": "Example test issuer key (not a real issuer's)",
+    "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+    "valid_from": "2026-01-01"
+  },
+  "signature": "9UW0AGgdqFJ9KXEUSlfEm9Dn4dyF2CZFpo9m8VR0YdC+UoNEhOy1sXd5J44WPf58XasklYE2vZzVxCQz8oy6Cw==",
+  "timestamps": [
+    {
+      "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIQfWsOAdxOGr1rVR9o5QBZTL9cMMoLPKBjAvmRY01/xDwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+      "type": "opentimestamps"
+    }
+  ],
+  "works": []
+}

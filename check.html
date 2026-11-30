@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>MARD 0.2 checker</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #4d4d4d; --line: #b9b9b9; --panel: #f4f4f2;
+  --link: #0b4fa8; --pass: #0d5c2e; --fail: #a30f1f; --note: #1f4a7a; --nc: #7a4a00; --focus: #0b4fa8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121315; --fg: #ececec; --muted: #b4b4b4; --line: #4a4c50; --panel: #1c1e21;
+    --link: #8ab8ff; --pass: #7fd9a0; --fail: #ff9ea9; --note: #9cc4f5; --nc: #f0c070; --focus: #8ab8ff;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+p, li { max-width: 46rem; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; word-break: break-all; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+.panel p { margin: 0.4rem 0; }
+button, input, textarea, summary { font: inherit; color: inherit; }
+button {
+  background: var(--bg); border: 1px solid var(--fg); border-radius: 4px; padding: 0.4rem 0.8rem; cursor: pointer;
+}
+button:hover { background: var(--panel); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+textarea, input[type="search"] {
+  width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0.4rem;
+}
+#drop {
+  border: 2px dashed var(--fg); border-radius: 6px; padding: 1.25rem 1rem; text-align: center; cursor: pointer;
+}
+#drop.over { background: var(--panel); border-style: solid; }
+#file, #key-files { margin-top: 0.5rem; max-width: 100%; }
+ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; }
+ul.plain li { padding: 0.5rem 0; border-top: 1px solid var(--line); display: flex; gap: 0.75rem; align-items: baseline; }
+ul.plain li:last-child { border-bottom: 1px solid var(--line); }
+.tag { flex: none; min-width: 8.5rem; font-weight: 700; font-size: 0.9rem; }
+.v-pass .tag { color: var(--pass); } .v-fail .tag { color: var(--fail); }
+.v-note .tag { color: var(--note); } .v-nc .tag { color: var(--nc); }
+.msg { overflow-wrap: anywhere; }
+#overall { font-size: 1.15rem; font-weight: 700; padding: 0.6rem 0.8rem; border: 2px solid var(--line); border-radius: 6px; margin: 0.5rem 0; }
+#overall.failed { border-color: var(--fail); color: var(--fail); }
+#overall.incomplete { border-color: var(--nc); color: var(--nc); }
+#overall.passed { border-color: var(--pass); color: var(--pass); }
+dl { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: 0.35rem 1rem; margin: 0.5rem 0; }
+dt { font-weight: 700; } dd { margin: 0; overflow-wrap: anywhere; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+th { background: var(--panel); }
+.err { color: var(--fail); font-weight: 700; }
+.dl-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+@media (max-width: 36rem) {
+  dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 0.5rem; }
+  ul.plain li { flex-direction: column; gap: 0; } .tag { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>MARD 0.2 checker</h1>
+
+<section class="panel" aria-labelledby="about-h">
+<h2 id="about-h" style="margin-top:0">Read this first</h2>
+<p id="where">This page was loaded from <code id="where-url">(unknown)</code></p>
+<p><strong>This page runs in your browser and sends nothing anywhere.</strong> The file you choose does not leave your computer.</p>
+<p><strong>Check the page itself.</strong> A page can only be trusted as far as where it came from. Either save this page and open it from your own disk, or compare its SHA-256 with the one published alongside the format. To get the hash of your copy, run <code>shasum -a 256 check.html</code> on macOS or Linux, or <code>certutil -hashfile check.html SHA256</code> on Windows.</p>
+<p><strong>This page does not check Bitcoin.</strong> It confirms only that a timestamp proof's opening bytes name this file, and offers you the two files to take to opentimestamps.org, which does the Bitcoin check.</p>
+<p><strong>What a declaration is.</strong> A declaration is dated evidence of a public, machine-readable reservation of rights. It does not stop anyone training a model, and its legal effect on a party who never looked at it is untested.</p>
+</section>
+
+<section aria-labelledby="in-h">
+<h2 id="in-h">1. Choose a file</h2>
+<p>A bundle (<code>mard-bundle/0.2</code>) or a proof for one work (<code>mard-proof/0.2</code>), as a <code>.json</code> file.</p>
+<div id="drop" tabindex="0" role="button" aria-describedby="drop-help">Drop a .json file here, or press Enter to choose one
+<span id="drop-help" class="mono" style="display:block;font-size:0.8rem">One file at a time</span></div>
+<label for="file">Or choose a file</label><br>
+<input type="file" id="file" accept=".json,application/json">
+<p id="busy" role="status" aria-live="polite"></p>
+</section>
+
+<details id="keys" class="panel">
+<summary><strong>Trusted issuer keys</strong> (the list this check uses)</summary>
+<p>A signature by a key that is not on this list fails. The built-in list holds one key record. Keys you add last for this session only: nothing is saved.</p>
+<ul class="plain" id="key-list"></ul>
+<label for="key-text">Paste a key record (JSON), or a list of them</label>
+<textarea id="key-text" rows="5" spellcheck="false"></textarea>
+<p><button type="button" id="key-add">Add pasted key record</button></p>
+<label for="key-files">Or choose key record files</label><br>
+<input type="file" id="key-files" accept=".json,application/json" multiple>
+<p id="key-error" class="err" role="alert"></p>
+</details>
+
+<section aria-labelledby="out-h" id="results" hidden>
+<h2 id="out-h">2. Result</h2>
+<p id="overall" role="status"></p>
+<ul class="plain" id="rows"></ul>
+<div id="downloads" hidden>
+<h3>Files for opentimestamps.org</h3>
+<div class="dl-buttons" id="dl-buttons"></div>
+</div>
+<h2>What the file says</h2>
+<div id="summary"></div>
+<div id="works" hidden>
+<h3 id="works-h">Works</h3>
+<label for="filter">Filter by title, ISWC or ISRC</label>
+<input type="search" id="filter" autocomplete="off">
+<p id="works-count" role="status"></p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Title</th><th scope="col">ISWC</th><th scope="col">Covers</th><th scope="col">Uses</th><th scope="col">ISRCs</th><th scope="col">Licence requests</th></tr></thead>
+<tbody id="works-body"></tbody>
+</table></div>
+</div>
+</section>
+</main>
+
+<script type="application/json" id="default-keys">{"algorithm":"ed25519","endorsed_by":"c38f1426c09a22fd633fa9dc1cb09f10fb1170f7559f233c519488cc73610abc","endorsement":"yacmDRd+8oZy6Da8BKF6UCEGzbRlbD/Y57Ft6hD/tQa2FxUWla4vfRlNbjL6iyNZ0zpeIQuuWKafusALuy1WAw==","fingerprint":"674606f780cc5581fef47e3f1eaa7de5abd37c5efa90cc9f1ff5e3531768596d","format":"trackforge-ai-rights-key/1","holder":"TrackForge AI rights key","public_key":"awrqzhQZZ1do5aQG7GrAs5YxGZNkx0B9CBIdzvq4H/U=","valid_from":"2026-11-26"}
+</script>
+
+<script>
+"use strict";
+(function () {
+  const MAX_INT = 9007199254740991;
+  const MAX_NESTING = 32;
+  const USE_TYPES = ["UseForDataMining", "UseForTrainingGenerativeAI", "UseForTrainingNonGenerativeAI"];
+  const USE_LABELS = {
+    UseForDataMining: "data mining",
+    UseForTrainingGenerativeAI: "training generative AI",
+    UseForTrainingNonGenerativeAI: "training non-generative AI",
+  };
+  const ROLES = ["publisher", "writer", "administrator", "agent_for_members"];
+  const ATTESTATION_TYPES = ["email_domain", "domain_matches_public_record", "society_acknowledgement", "registration_rating"];
+  const SIGNED_KEYS = ["declaration", "signature", "issuer_key", "timestamps"];
+  const KEY_RECORD = ["algorithm", "public_key", "fingerprint", "holder", "valid_from"];
+  const OTS_HEADER = Uint8Array.from([0x00, ...Array.from("OpenTimestamps", (c) => c.charCodeAt(0)), 0x00, 0x00,
+    ...Array.from("Proof", (c) => c.charCodeAt(0)), 0x00, 0xbf, 0x89, 0xe2, 0xe8, 0x84, 0xe8, 0x92, 0x94, 0x01, 0x08]);
+  const EMPTY_ROOT = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+
+  class MardError extends Error {}
+
+  // ---------- strict JSON reader ----------
+  function parse(text) {
+    if (typeof text !== "string") throw new MardError("Not valid JSON: the file is not text.");
+    const n = text.length;
+    let i = 0;
+    const fail = (what) => new MardError("Not valid JSON: " + what + " (at character " + i + ").");
+    const NUMBER = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    const skip = () => {
+      while (i < n) {
+        const c = text.charCodeAt(i);
+        if (c === 32 || c === 9 || c === 10 || c === 13) i++; else break;
+      }
+    };
+    function string() {
+      i++; // opening quote
+      let out = "";
+      let from = i;
+      for (;;) {
+        if (i >= n) throw fail("a string is not closed");
+        const c = text.charCodeAt(i);
+        if (c === 0x22) { out += text.slice(from, i); i++; break; }
+        if (c < 0x20) throw fail("a string holds a raw control character");
+        if (c === 0x5c) {
+          out += text.slice(from, i);
+          const e = text[i + 1];
+          const simple = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
+          if (e !== undefined && Object.prototype.hasOwnProperty.call(simple, e)) { out += simple[e]; i += 2; }
+          else if (e === "u" && /^[0-9a-fA-F]{4}$/.test(text.slice(i + 2, i + 6))) {
+            out += String.fromCharCode(parseInt(text.slice(i + 2, i + 6), 16)); i += 6;
+          } else throw fail("a string has a bad escape");
+          from = i;
+        } else i++;
+      }
+      if (!wellFormed(out)) throw fail("a string holds a lone surrogate");
+      return out;
+    }
+    function number() {
+      NUMBER.lastIndex = i;
+      const m = NUMBER.exec(text);
+      if (!m) throw fail("unexpected character");
+      const token = m[0];
+      if (!/^(?:0|[1-9][0-9]*)$/.test(token)) {
+        throw fail("the number " + token + " is not allowed: only whole numbers from 0 to " + MAX_INT);
+      }
+      const value = Number(token);
+      if (value > MAX_INT) throw fail("the number " + token + " is above " + MAX_INT);
+      i += token.length;
+      return value;
+    }
+    // depth is the depth of the container this value sits in (0 at the top); a container
+    // opened here is one deeper, and none may sit deeper than MAX_NESTING (SPEC section 2).
+    function value(depth) {
+      skip();
+      if (i >= n) throw fail("the text ends early");
+      const c = text[i];
+      if ((c === "{" || c === "[") && depth >= MAX_NESTING) {
+        throw fail("the file is nested more than " + MAX_NESTING + " deep");
+      }
+      if (c === "{") {
+        i++;
+        const obj = Object.create(null);
+        skip();
+        if (text[i] === "}") { i++; return obj; }
+        for (;;) {
+          skip();
+          if (text[i] !== '"') throw fail("a member name was expected");
+          const key = string();
+          if (key in obj) throw new MardError("Not valid MARD: the member name '" + key + "' appears twice in one object.");
+          skip();
+          if (text[i] !== ":") throw fail("':' was expected");
+          i++;
+          obj[key] = value(depth + 1);
+          skip();
+          if (text[i] === ",") { i++; continue; }
+          if (text[i] === "}") { i++; return obj; }
+          throw fail("',' or '}' was expected");
+        }
+      }
+      if (c === "[") {
+        i++;
+        const arr = [];
+        skip();
+        if (text[i] === "]") { i++; return arr; }
+        for (;;) {
+          arr.push(value(depth + 1));
+          skip();
+          if (text[i] === ",") { i++; continue; }
+          if (text[i] === "]") { i++; return arr; }
+          throw fail("',' or ']' was expected");
+        }
+      }
+      if (c === '"') return string();
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      return number();
+    }
+    const result = value(0);
+    skip();
+    if (i < n) throw fail("unexpected text after the end");
+    return result;
+  }
+
+  // ---------- canonical JSON (RFC 8785 with the format's limits) ----------
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  const same = (a, b) => canonicalString(a) === canonicalString(b);
+
+  function wellFormed(s) {
+    for (let k = 0; k < s.length; k++) {
+      const c = s.charCodeAt(k);
+      if (c >= 0xd800 && c <= 0xdbff) {
+        const d = s.charCodeAt(k + 1);
+        if (!(d >= 0xdc00 && d <= 0xdfff)) return false;
+        k++;
+      } else if (c >= 0xdc00 && c <= 0xdfff) return false;
+    }
+    return true;
+  }
+
+  // What no text in a MARD file may hold (SPEC section 2): control characters, the
+  // line and paragraph separators, and the characters that change text direction.
+  const FORBIDDEN = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/;
+
+  function checkString(s) {
+    if (FORBIDDEN.test(s)) throw new MardError("A string holds a control or text-direction character.");
+    if (!wellFormed(s)) throw new MardError("A string holds a lone surrogate.");
+    if (s.normalize("NFC") !== s) throw new MardError("A string is not in Unicode NFC.");
+    return JSON.stringify(s);
+  }
+
+  function write(value, out, depth = 0) {
+    if (depth > MAX_NESTING) throw new MardError("The file is nested more than " + MAX_NESTING + " deep.");
+    if (value === null) out.push("null");
+    else if (value === true) out.push("true");
+    else if (value === false) out.push("false");
+    else if (typeof value === "number") {
+      if (!Number.isInteger(value) || Object.is(value, -0) || value < 0 || value > MAX_INT) {
+        throw new MardError("A number is outside 0 to " + MAX_INT + " or is not whole.");
+      }
+      out.push(String(value));
+    } else if (typeof value === "string") out.push(checkString(value));
+    else if (Array.isArray(value)) {
+      out.push("[");
+      value.forEach((item, k) => { if (k) out.push(","); write(item, out, depth + 1); });
+      out.push("]");
+    } else if (isObj(value)) {
+      out.push("{");
+      Object.keys(value).sort().forEach((key, k) => {
+        if (k) out.push(",");
+        out.push(checkString(key), ":");
+        write(value[key], out, depth + 1);
+      });
+      out.push("}");
+    } else throw new MardError("A " + typeof value + " is not allowed in this format.");
+  }
+
+  function canonicalString(value) {
+    const out = [];
+    write(value, out);
+    return out.join("");
+  }
+  const canonical = (value) => new TextEncoder().encode(canonicalString(value));
+
+  // The whole file, before anything else: every string and member name in NFC with no lone
+  // surrogate, every number a whole number from 0 to MAX_INT (the Python reference runs canonical()
+  // over the whole document the same way).
+  function checkWholeDocument(value) {
+    canonicalString(value);
+  }
+
+  // ---------- bytes, hashing, base64 ----------
+  function hex(bytes) {
+    let s = "";
+    for (const b of bytes) s += (b < 16 ? "0" : "") + b.toString(16);
+    return s;
+  }
+  function fromHex(s) {
+    if (typeof s !== "string" || !/^(?:[0-9a-f]{2})*$/.test(s)) throw new MardError("That is not hexadecimal.");
+    const out = new Uint8Array(s.length / 2);
+    for (let k = 0; k < out.length; k++) out[k] = parseInt(s.slice(2 * k, 2 * k + 2), 16);
+    return out;
+  }
+  const toBytes = (v) => (typeof v === "string" ? fromHex(v) : v);
+  function concat(...parts) {
+    const out = new Uint8Array(parts.reduce((t, p) => t + p.length, 0));
+    let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
+  }
+  async function sha256(bytes) {
+    const subtle = globalThis.crypto && globalThis.crypto.subtle;
+    if (!subtle) throw new MardError("This browser cannot run SHA-256 here: open the page from your own disk or from an https address.");
+    return new Uint8Array(await subtle.digest("SHA-256", bytes));
+  }
+  function b64encode(bytes) {
+    let bin = "";
+    for (let k = 0; k < bytes.length; k += 8192) bin += String.fromCharCode(...bytes.subarray(k, k + 8192));
+    return btoa(bin);
+  }
+  function b64decode(value, what, length) {
+    if (typeof value !== "string" || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
+      throw new MardError(what + " is not base64.");
+    }
+    const bin = atob(value);
+    const raw = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    if (b64encode(raw) !== value) throw new MardError(what + " is not canonical base64.");
+    if (length !== undefined && raw.length !== length) throw new MardError(what + " must be " + length + " bytes.");
+    return raw;
+  }
+  // Run async jobs over a list in batches, keeping the order.
+  async function mapBatches(items, job) {
+    const out = new Array(items.length);
+    for (let from = 0; from < items.length; from += 2000) {
+      const part = items.slice(from, from + 2000);
+      const done = await Promise.all(part.map(job));
+      for (let k = 0; k < done.length; k++) out[from + k] = done[k];
+    }
+    return out;
+  }
+
+  // ---------- simple types ----------
+  const is = (re) => (v) => typeof v === "string" && re.test(v);
+  const isUuid = is(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  const isHash = is(/^[0-9a-f]{64}$/);
+  const isSalt = is(/^[0-9a-f]{32}$/);
+  const isIsrc = is(/^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$/);
+  const isIpiName = is(/^[0-9]{11}$/);
+  const isStream = is(/^[A-Za-z0-9._~-]{1,128}$/);
+  const isLocalKey = is(/^local:[A-Za-z0-9._-]{1,64}$/);
+  const isSortKey = (v) => typeof v === "string" && (v.startsWith("iswc:") ? isIswc(v.slice(5)) : isLocalKey(v));
+  const isTerritory = is(/^[A-Z]{2}$/);
+  const isIswcForm = is(/^T[0-9]{10}$/);
+  function isIswc(v) {
+    if (!isIswcForm(v)) return false;
+    let total = 1;
+    for (let k = 1; k <= 9; k++) total += Number(v[k]) * k;
+    return Number(v[10]) === (10 - (total % 10)) % 10;
+  }
+  function realDate(y, mo, d, h, mi, s) {
+    if (y < 1) return false;
+    const t = new Date(0);
+    t.setUTCFullYear(y, mo - 1, d);
+    t.setUTCHours(h, mi, s, 0);
+    return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d &&
+      t.getUTCHours() === h && t.getUTCMinutes() === mi && t.getUTCSeconds() === s;
+  }
+  function isInstant(v) {
+    const m = typeof v === "string" && /^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})Z$/.exec(v);
+    return !!m && realDate(...m.slice(1).map(Number));
+  }
+  function isDate(v) {
+    const m = typeof v === "string" && /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(v);
+    return !!m && realDate(Number(m[1]), Number(m[2]), Number(m[3]), 0, 0, 0);
+  }
+  const isText = (v, longest, least = 0) => {
+    if (typeof v !== "string" || FORBIDDEN.test(v)) return false;
+    const length = Array.from(v).length;
+    return least <= length && length <= longest;
+  };
+
+  // ---------- the declaration and the work (SPEC 4 and 5) ----------
+  function need(ok, what) { if (!ok) throw new MardError("The file breaks a rule of the format: " + what + " does not follow the format."); }
+  function exact(value, keys, what, optional = []) {
+    const ok = isObj(value) && keys.every((k) => k in value) &&
+      Object.keys(value).every((k) => keys.includes(k) || optional.includes(k));
+    if (!ok) throw new MardError("The file breaks a rule of the format: " + what + " does not have exactly the members " + keys.slice().sort().join(", ") + ".");
+    return value;
+  }
+  function checkUses(value, what) {
+    const uses = exact(value, USE_TYPES, what);
+    need(USE_TYPES.every((k) => uses[k] === "reserved" || uses[k] === "not_stated"), what);
+  }
+  // A licensing contact is an https address with a plain host, or a plain email address
+  // (SPEC section 4.3). Nothing else: no script can travel as a contact.
+  // The scheme is written in two pieces so that this page holds no web address at all.
+  const CONTACT = new RegExp("^(?:(?:https:" + "/" + "/" + String.raw`[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::[0-9]{1,5})?(?:[/?#][\x21-\x7e]*)?` + ")|(?:" + String.raw`[A-Za-z0-9.!#$%&'*+/=?^_\`{|}~-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+` + "))$");
+  const isContact = (v) => isText(v, 300, 1) && CONTACT.test(v);
+
+  function checkRoute(value, what) {
+    need(isObj(value) && ["closed", "direct", "via_society"].includes(value.enquiries), what);
+    if (value.enquiries === "direct") {
+      exact(value, ["enquiries", "contact"], what);
+      need(isContact(value.contact), what + ".contact");
+    } else if (value.enquiries === "via_society") {
+      exact(value, ["enquiries"], what, ["society"]);
+      if ("society" in value) need(isText(value.society, 200, 1), what + ".society");
+    } else exact(value, ["enquiries"], what);
+  }
+  const isClosed = (r) => isObj(r) && Object.keys(r).length === 1 && r.enquiries === "closed";
+
+  function checkDeclarant(value) {
+    const d = exact(value, ["name", "role", "identifiers"], "declarant");
+    need(isText(d.name, 200, 1), "declarant.name");
+    need(d.role === null || ROLES.includes(d.role), "declarant.role");
+    need(Array.isArray(d.identifiers), "declarant.identifiers");
+    const seen = new Set();
+    for (const entry of d.identifiers) {
+      exact(entry, ["scheme", "value"], "declarant.identifiers[]");
+      need(entry.scheme === "ipi_name" && isIpiName(entry.value) && !seen.has(entry.value), "declarant.identifiers[]");
+      seen.add(entry.value);
+    }
+  }
+  function checkAuthority(value) {
+    const t = exact(value, ["territories"], "authority").territories;
+    need(Array.isArray(t) && t.length > 0, "authority.territories");
+    if (t.length === 1 && t[0] === "world") return;
+    need(t.every(isTerritory) && t.every((c, k) => k === 0 || t[k - 1] < c), "authority.territories");
+  }
+  function checkAttestations(value) {
+    need(Array.isArray(value), "attestations");
+    for (const a of value) {
+      need(isObj(a), "attestations[]");
+      const withDetails = Object.prototype.hasOwnProperty.call(a, "details");
+      exact(a, withDetails ? ["type", "value", "checked_at", "details"] : ["type", "value", "checked_at"], "attestations[]");
+      need(ATTESTATION_TYPES.includes(a.type), "attestations[].type");
+      need(isText(a.value, 300, 1), "attestations[].value");
+      need(isDate(a.checked_at), "attestations[].checked_at");
+      if (withDetails) checkDetails(a.details);
+    }
+  }
+  function checkDetails(value) {
+    const what = "attestations[].details";
+    need(isObj(value), what);
+    const names = Object.keys(value);
+    need(names.length >= 1 && names.length <= 16, what);
+    for (const name of names) {
+      need(/^[a-z][a-z0-9_]{0,31}$/.test(name), what);
+      const item = value[name];
+      const number = typeof item === "number" && Number.isInteger(item) && item >= 0 && item <= MAX_INT;
+      need(number || isText(item, 300, 1), what + "." + name);
+    }
+  }
+  function checkStatement(d) {
+    const def = d.catalog_default;
+    const c = d.works_commitment;
+    if (def !== null) {
+      exact(def, ["uses", "confirmed_at"], "catalog_default");
+      checkUses(def.uses, "catalog_default.uses");
+      need(isInstant(def.confirmed_at), "catalog_default.confirmed_at");
+      if (!USE_TYPES.some((k) => def.uses[k] === "reserved")) {
+        throw new MardError("The file breaks a rule of the format: the blanket statement reserves nothing (it should be null instead).");
+      }
+    }
+    exact(c, ["tree", "work_count", "root"], "works_commitment");
+    need(c.tree === "rfc6962-sha256", "works_commitment.tree");
+    need(typeof c.work_count === "number" && Number.isInteger(c.work_count) && c.work_count >= 0, "works_commitment.work_count");
+    need(isHash(c.root), "works_commitment.root");
+    if (c.work_count === 0 && c.root !== EMPTY_ROOT) {
+      throw new MardError("The file breaks a rule of the format: works_commitment.root is not the root of no works.");
+    }
+    if (d.status === "active") {
+      if (def === null && c.work_count === 0) throw new MardError("The file breaks a rule of the format: the declaration declares nothing.");
+      return;
+    }
+    const ok = d.supersedes !== null && def === null && isClosed(d.licensing_route) && c.work_count === 0 &&
+      Array.isArray(d.attestations) && d.attestations.length === 0;
+    if (!ok) throw new MardError("The file breaks a rule of the format: a withdrawn declaration must replace an earlier one and declare nothing.");
+  }
+  function validateDeclaration(value) {
+    const d = exact(value, ["format", "declaration_id", "stream", "supersedes", "status", "declared_at", "declarant",
+      "issuer", "authority", "catalog_default", "licensing_route", "works_commitment", "attestations"], "the declaration");
+    need(d.format === "mard/0.2", "format");
+    need(isUuid(d.declaration_id), "declaration_id");
+    need(isStream(d.stream), "stream");
+    need(d.supersedes === null || isUuid(d.supersedes), "supersedes");
+    need(d.supersedes !== d.declaration_id, "supersedes");
+    need(d.status === "active" || d.status === "withdrawn", "status");
+    need(isInstant(d.declared_at), "declared_at");
+    checkDeclarant(d.declarant);
+    const issuer = exact(d.issuer, ["name", "signing_key"], "issuer");
+    need(isText(issuer.name, 200, 1), "issuer.name");
+    need(isHash(issuer.signing_key), "issuer.signing_key");
+    checkAuthority(d.authority);
+    checkRoute(d.licensing_route, "licensing_route");
+    checkAttestations(d.attestations);
+    checkStatement(d);
+    canonical(d);
+    return d;
+  }
+  const COMPONENT_LISTS = [["music"], ["lyrics"], ["music", "lyrics"]];
+  function validateWork(value) {
+    const w = exact(value, ["title", "iswc", "components", "embodied_in_isrcs", "writers_commitment", "uses"], "a work", ["licensing_route"]);
+    need(isText(w.title, 1000), "work.title");
+    need(w.iswc === null || isIswc(w.iswc), "work.iswc");
+    need(COMPONENT_LISTS.some((list) => same(list, w.components)), "work.components");
+    const isrcs = w.embodied_in_isrcs;
+    need(Array.isArray(isrcs) && isrcs.every(isIsrc) && isrcs.every((c, k) => k === 0 || isrcs[k - 1] < c), "work.embodied_in_isrcs");
+    need(w.writers_commitment === null || isHash(w.writers_commitment), "work.writers_commitment");
+    checkUses(w.uses, "work.uses");
+    if ("licensing_route" in w) checkRoute(w.licensing_route, "work.licensing_route");
+    canonical(w);
+    return w;
+  }
+  function validateRecord(value) {
+    const r = exact(value, ["salt", "sort_key", "work"], "a works entry");
+    if (!isSalt(r.salt)) throw new MardError("The file breaks a rule of the format: a works entry's salt is not 32 lowercase hex characters.");
+    const work = validateWork(r.work);
+    if (!isSortKey(r.sort_key) || r.sort_key.startsWith("iswc:") !== (work.iswc !== null)) {
+      throw new MardError("The file breaks a rule of the format: a works entry's sort key does not follow the format.");
+    }
+    if (work.iswc !== null && r.sort_key !== "iswc:" + work.iswc) {
+      throw new MardError("The file breaks a rule of the format: a works entry's sort key is not its work's ISWC.");
+    }
+    return r;
+  }
+  function checkWorkIn(d, work) {
+    if (d.status !== "active") throw new MardError("The file breaks a rule of the format: a withdrawn declaration lists works.");
+    if ("licensing_route" in work && same(work.licensing_route, d.licensing_route)) {
+      throw new MardError("The file breaks a rule of the format: a work repeats the declaration's licensing route.");
+    }
+    const stated = USE_TYPES.some((k) => work.uses[k] === "reserved");
+    if (!stated && d.catalog_default === null) {
+      throw new MardError("The file breaks a rule of the format: a work with nothing declared is listed, and there is no blanket statement.");
+    }
+  }
+  function checkKeyRecord(record) {
+    if (!isObj(record) || !KEY_RECORD.every((k) => k in record)) {
+      throw new MardError("A key record needs the members " + KEY_RECORD.slice().sort().join(", ") + ".");
+    }
+    if (record.algorithm !== "ed25519") throw new MardError("A key record's algorithm must be ed25519.");
+    const raw = b64decode(record.public_key, "A key record's public_key", 32);
+    if (!isText(record.holder, 200, 1) || !isDate(record.valid_from)) {
+      throw new MardError("A key record's holder or valid_from does not follow the format.");
+    }
+    return raw;
+  }
+  async function checkKeyFingerprint(record) {
+    const raw = checkKeyRecord(record);
+    if (record.fingerprint !== hex(await sha256(raw))) throw new MardError("A key record's fingerprint is not its key's.");
+    return raw;
+  }
+
+  // ---------- tree (SPEC 6) and audit paths (RFC 9162 2.1.3.2) ----------
+  async function leafHashOf(data) { return sha256(concat(Uint8Array.of(0), data)); }
+  async function nodeHash(left, right) { return sha256(concat(Uint8Array.of(1), left, right)); }
+  async function merkleRoot(leafHashes) {
+    if (leafHashes.length === 0) return sha256(new Uint8Array(0));
+    let level = leafHashes.map(toBytes);
+    while (level.length > 1) {
+      const pairs = [];
+      for (let k = 0; k + 1 < level.length; k += 2) pairs.push(k);
+      const next = await mapBatches(pairs, (k) => nodeHash(level[k], level[k + 1]));
+      if (level.length % 2) next.push(level[level.length - 1]);
+      level = next;
+    }
+    return level[0];
+  }
+  async function auditPathRoot(index, size, leafHash, path) {
+    if (!Number.isInteger(index) || !Number.isInteger(size) || !(index >= 0 && index < size)) {
+      throw new MardError("The proof's leaf_index is outside the tree.");
+    }
+    let fn = BigInt(index);
+    let sn = BigInt(size) - 1n;
+    let r = toBytes(leafHash);
+    for (const p of path) {
+      if (sn === 0n) throw new MardError("The proof's audit path is too long.");
+      if ((fn & 1n) === 1n || fn === sn) {
+        r = await nodeHash(toBytes(p), r);
+        while ((fn & 1n) === 0n && fn !== 0n) { fn >>= 1n; sn >>= 1n; }
+      } else r = await nodeHash(r, toBytes(p));
+      fn >>= 1n; sn >>= 1n;
+    }
+    if (sn !== 0n) throw new MardError("The proof's audit path is too short.");
+    return r;
+  }
+  const leafData = (salt, sortKey, workSha) => canonical({ salt, sort_key: sortKey, work_sha256: workSha });
+  async function recordLeaf(record) {
+    const workSha = hex(await sha256(canonical(record.work)));
+    return leafHashOf(leafData(record.salt, record.sort_key, workSha));
+  }
+  function checkOrder(records) {
+    for (let k = 1; k < records.length; k++) {
+      if (records[k - 1].sort_key === records[k].sort_key) throw new MardError("Two works share the sort key " + records[k].sort_key + ".");
+      if (records[k - 1].sort_key > records[k].sort_key) throw new MardError("The works are not in sort key order.");
+    }
+  }
+
+  // ---------- signature ----------
+  async function ed25519Verify(rawKey, signature, message) {
+    const subtle = globalThis.crypto && globalThis.crypto.subtle;
+    if (!subtle) return null;
+    let key;
+    try {
+      key = await subtle.importKey("raw", rawKey, { name: "Ed25519" }, false, ["verify"]);
+    } catch (e) {
+      return e && e.name === "NotSupportedError" ? null : false;
+    }
+    try {
+      return await subtle.verify({ name: "Ed25519" }, key, signature, message);
+    } catch (e) {
+      return e && e.name === "NotSupportedError" ? null : false;
+    }
+  }
+
+  // ---------- the structure of a bundle or proof file ----------
+  function structure(doc, kind) {
+    const extra = kind === "bundle" ? "works" : "proof";
+    exact(doc, ["format", ...SIGNED_KEYS, extra], kind === "bundle" ? "the bundle" : "the proof file");
+    const d = validateDeclaration(doc.declaration);
+    const keyRaw = checkKeyRecord(doc.issuer_key);
+    const sigRaw = b64decode(doc.signature, "The signature", 64);
+    if (!Array.isArray(doc.timestamps)) throw new MardError("The file breaks a rule of the format: timestamps must be a list.");
+    for (const t of doc.timestamps) {
+      if (!isObj(t) || !isText(t.type, 50, 1)) throw new MardError("The file breaks a rule of the format: a timestamp needs a type.");
+    }
+    const out = { d, keyRaw, sigRaw };
+    if (kind === "bundle") {
+      if (!Array.isArray(doc.works)) throw new MardError("The file breaks a rule of the format: works must be a list.");
+      doc.works.forEach((r) => { validateRecord(r); checkWorkIn(d, r.work); });
+      out.records = doc.works;
+    } else out.proof = structureProof(d, doc.proof);
+    return out;
+  }
+  function structureProof(d, proof) {
+    const type = isObj(proof) ? proof.type : null;
+    if (type === "inclusion") {
+      exact(proof, ["type", "leaf_index", "leaf", "audit_path"], "the proof");
+      const record = validateRecord(proof.leaf);
+      checkWorkIn(d, record.work);
+    } else if (type === "absence") {
+      exact(proof, ["type", "sort_key", "left", "right"], "the proof");
+      need(isSortKey(proof.sort_key), "the proof's sort_key");
+      for (const side of ["left", "right"]) {
+        if (proof[side] === null) continue;
+        const nb = exact(proof[side], ["leaf_index", "leaf", "audit_path"], side);
+        const leaf = exact(nb.leaf, ["salt", "sort_key", "work_sha256"], side + ".leaf");
+        need(isSalt(leaf.salt) && isSortKey(leaf.sort_key) && isHash(leaf.work_sha256), side + ".leaf");
+      }
+    } else throw new MardError("The file breaks a rule of the format: the proof's type must be inclusion or absence.");
+    return proof;
+  }
+  function pathHashes(value, what) {
+    if (!Array.isArray(value) || !value.every(isHash)) throw new MardError(what + " is not a list of hashes.");
+    return value.map(fromHex);
+  }
+  async function toRoot(d, index, leaf, path) {
+    const c = d.works_commitment;
+    if (typeof index !== "number" || !Number.isInteger(index)) throw new MardError("The proof's leaf_index is not a whole number.");
+    const root = await auditPathRoot(index, c.work_count, leaf, pathHashes(path, "The proof's audit_path"));
+    if (hex(root) !== c.root) throw new MardError("The proof does not lead to the declaration's signed root.");
+  }
+  async function neighbour(d, nb) {
+    const leaf = await leafHashOf(leafData(nb.leaf.salt, nb.leaf.sort_key, nb.leaf.work_sha256));
+    await toRoot(d, nb.leaf_index, leaf, nb.audit_path);
+    return [nb.leaf_index, nb.leaf.sort_key];
+  }
+
+  // ---------- the check ----------
+  function describeAttestation(a) {
+    const what = {
+      email_domain: "the declarant confirmed from an email address at the domain " + a.value,
+      domain_matches_public_record: "the domain " + a.value + " is the website a public record lists for an identifier the declarant gave",
+      society_acknowledgement: "it fetched the acknowledgement by " + a.value + " of works from this declarant",
+      registration_rating: "an independent rating of the catalogue's registrations exists (rating statement hash " + a.value + ")",
+    }[a.type];
+    const details = a.details ? " Details: " + Object.keys(a.details).sort().map((k) => k.replace(/_/g, " ") + " " + a.details[k]).join("; ") + "." : "";
+    return "The issuer checked: " + what + " (checked on " + a.checked_at + ")." + details;
+  }
+  function usesText(uses) {
+    const reserved = USE_TYPES.filter((k) => uses[k] === "reserved").map((k) => USE_LABELS[k]);
+    return reserved.length ? "Reserved: " + reserved.join(", ") : "Nothing reserved";
+  }
+  function routeText(route) {
+    if (route.enquiries === "closed") return "Closed: not taking licence requests";
+    if (route.enquiries === "direct") return "Direct, to " + route.contact;
+    return "Through a society" + ("society" in route ? ": " + route.society : "");
+  }
+  function filterWorks(records, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return records;
+    return records.filter((r) => r.work.title.toLowerCase().includes(q) || (r.work.iswc || "").toLowerCase().includes(q) ||
+      r.work.embodied_in_isrcs.some((c) => c.toLowerCase().includes(q)));
+  }
+
+  async function checkFile(text, trusted) {
+    const rows = [];
+    const add = (verdict, message) => rows.push({ verdict, message });
+    const finish = (shown, untrusted = false) => {
+      shown.untrusted = untrusted;
+      const failed = rows.some((r) => r.verdict === "FAIL");
+      const incomplete = rows.some((r) => r.verdict === "NOT CHECKED");
+      shown.overall = failed ? "failed" : incomplete ? "incomplete" : "passed";
+      shown.overall_text = failed ? "A check failed" :
+        incomplete ? "Nothing failed, but not everything could be checked" : "Every check this page makes passed";
+      return { ok: !failed && !incomplete, failed, untrusted, rows, shown };
+    };
+    let doc;
+    try { doc = parse(text); checkWholeDocument(doc); } catch (e) {
+      add("FAIL", e instanceof MardError ? e.message : "The file could not be read.");
+      return finish({});
+    }
+    const fmt = isObj(doc) && typeof doc.format === "string" ? doc.format : "";
+    if (/^trackforge-ai-rights-[a-z-]*\/0\.1$/.test(fmt)) {
+      add("FAIL", "This is a 0.1 draft file, and this checker reads MARD 0.2.");
+      return finish({ kind: "draft-0.1" });
+    }
+    const kind = fmt === "mard-bundle/0.2" ? "bundle" : fmt === "mard-proof/0.2" ? "proof" : null;
+    if (kind === null) {
+      add("FAIL", "This file is not a MARD 0.2 bundle (mard-bundle/0.2) or a proof for one work (mard-proof/0.2).");
+      return finish({});
+    }
+    let s;
+    try { s = structure(doc, kind); } catch (e) {
+      add("FAIL", e instanceof MardError ? e.message : "The file does not follow the format.");
+      return finish({ kind });
+    }
+    const { d, keyRaw, sigRaw } = s;
+    const shown = { kind, works: [], work_count: d.works_commitment.work_count };
+    add("PASS", "The file follows the format (MARD 0.2 " + (kind === "bundle" ? "bundle" : "proof for one work") + ").");
+    const guard = async (fn) => {
+      try { return await fn(); } catch (e) { add("FAIL", e instanceof MardError ? e.message : "This check could not run: " + (e && e.message)); return null; }
+    };
+
+    // The signature
+    await guard(async () => {
+      const keyOk = d.issuer.signing_key === hex(await sha256(keyRaw)) && doc.issuer_key.fingerprint === d.issuer.signing_key;
+      if (!keyOk) {
+        add("FAIL", "The key record in the file is not the key the declaration says signed it.");
+        return;
+      }
+      const verdict = await ed25519Verify(keyRaw, sigRaw, canonical(d));
+      if (verdict === null) {
+        add("NOT CHECKED", "This browser cannot check Ed25519 signatures, so the signature was not checked. Use a current Chrome, Firefox or Safari, or the command-line checker.");
+      } else if (verdict) {
+        add("PASS", "The signature by key " + d.issuer.signing_key + " checks: it was made over exactly this declaration.");
+      } else add("FAIL", "The signature by key " + d.issuer.signing_key + " does not check: the declaration is not what was signed.");
+    });
+    const signedFile = canonical({ declaration: d, signature: doc.signature });
+    shown.declaration_file = signedFile;
+
+    // The works
+    if (kind === "bundle") {
+      shown.works = s.records;
+      await guard(async () => {
+        checkOrder(s.records);
+        const leaves = await mapBatches(s.records, recordLeaf);
+        const root = hex(await merkleRoot(leaves));
+        const c = d.works_commitment;
+        if (s.records.length !== c.work_count || root !== c.root) {
+          add("FAIL", "The works in the file are not the ones the signed declaration commits to: it was signed for " +
+            c.work_count + " works, and the file lists " + s.records.length + " whose root differs or whose count differs.");
+        } else {
+          add("PASS", c.work_count === 0 ? "No works are listed, and the signed root is the root of no works." :
+            c.work_count === 1 ? "The 1 work is in order, and it is the one the signed root commits to." :
+            "The " + c.work_count + " works are in order, none repeats, and they are the ones the signed root commits to.");
+        }
+      });
+    } else {
+      await guard(async () => proofRow(d, s.proof, shown, add));
+    }
+
+    // A check that failed before trust was decided: show that failure and nothing of the contents.
+    if (rows.some((r) => r.verdict === "FAIL")) return finish({ kind });
+
+    // The issuer key against the trusted list. The rows so far are held back: a file signed
+    // by a key the reader does not trust is not presented as checked.
+    const fp = d.issuer.signing_key;
+    let record = null;
+    for (const t of trusted || []) {
+      try {
+        await checkKeyFingerprint(t);
+        if (t.fingerprint === fp && t.public_key === doc.issuer_key.public_key) { record = t; break; }
+      } catch (e) { /* skip bad record */ }
+    }
+    const day = d.declared_at.slice(0, 10);
+    if (record === null || record.valid_from > day) {
+      rows.length = 0;
+      add("FAIL", record === null ? "Signed by a key that is not on your trusted list (key " + fp + ")." :
+        "The signing key was not valid until " + record.valid_from + ", after this declaration's date.");
+      add("NOTE", "The contents are not shown, because the signer is not trusted.");
+      return finish({ kind }, true);
+    }
+    shown.declaration = d;
+    shown.issuer_key = doc.issuer_key;
+    shown.trusted_holder = record.holder;
+    add("PASS", "The issuer key is on your trusted list: " + record.holder + " (key " + fp + ").");
+    add("NOTE", "This page does not know whether the issuer has since retired this key. An issuer that retires a key publishes its fingerprint and a day.");
+    if (d.issuer.name !== record.holder) {
+      add("NOTE", "The declaration names its issuer as '" + d.issuer.name + "'; your trusted list holds this key as '" + record.holder + "'.");
+    }
+
+    await timestampRows(doc.timestamps, signedFile, d, shown, add);
+
+    add("NOTE", "Supersession was not checked: this page cannot tell whether a later declaration in the stream '" + d.stream +
+      "' has replaced this one." + (d.supersedes ? " This declaration says it replaces the declaration " + d.supersedes + "." : ""));
+    return finish(shown);
+  }
+
+  async function proofRow(d, proof, shown, add) {
+    const count = d.works_commitment.work_count;
+    if (proof.type === "inclusion") {
+      const record = proof.leaf;
+      await toRoot(d, proof.leaf_index, await recordLeaf(record), proof.audit_path);
+      shown.works = [record];
+      shown.proof_type = "inclusion";
+      add("PASS", "The leaf and its audit path lead to the signed root: this work (" + record.sort_key + ") is listed in the declaration.");
+      return;
+    }
+    const target = proof.sort_key;
+    const left = proof.left === null ? null : await neighbour(d, proof.left);
+    const right = proof.right === null ? null : await neighbour(d, proof.right);
+    const ok = count === 0 ? left === null && right === null :
+      (left !== null || right !== null) && (left === null || left[1] < target) && (right === null || target < right[1]) &&
+      (left ? left[0] : -1) + 1 === (right ? right[0] : count);
+    if (!ok) throw new MardError("The neighbours shown do not prove the work is absent.");
+    shown.proof_type = "absence";
+    shown.sort_key = target;
+    add("PASS", "The neighbours shown lead to the signed root and sit next to each other: no work with the sort key " + target + " is listed.");
+    add("NOTE", "An absence proof relies on the works having been listed in order. Only someone holding the whole bundle can check that order; with the proof alone you rely on the issuer.");
+  }
+
+  async function timestampRows(timestamps, signedFile, d, shown, add) {
+    if (timestamps.length === 0) {
+      add("NOT CHECKED", "There are no timestamps, so nothing backs the stated time.");
+      return;
+    }
+    const digest = await sha256(signedFile);
+    shown.downloads = { name: d.declaration_id + ".mard.json", file: signedFile, proofs: [] };
+    for (const t of timestamps) {
+      if (t.type !== "opentimestamps") {
+        add("NOT CHECKED", "A timestamp of the type '" + t.type + "' is not one this page knows, so it was not checked.");
+        continue;
+      }
+      try {
+        exact(t, ["type", "proof"], "an OpenTimestamps timestamp");
+        const proof = b64decode(t.proof, "A timestamp proof");
+        const ok = proof.length >= OTS_HEADER.length + 32 && OTS_HEADER.every((b, k) => proof[k] === b);
+        if (!ok) throw new MardError("A timestamp is not an OpenTimestamps SHA-256 proof.");
+        const forDigest = proof.subarray(OTS_HEADER.length, OTS_HEADER.length + 32);
+        if (hex(forDigest) !== hex(digest)) throw new MardError("A timestamp proof is for something other than this signed declaration.");
+        add("NOT CHECKED", "This timestamp proof's opening bytes name this signed declaration, but this page has not read the rest of the proof and does not check Bitcoin. Download the two files below and drop them on opentimestamps.org to see the time the proof shows.");
+        shown.downloads.proofs.push(proof);
+      } catch (e) {
+        add("FAIL", e instanceof MardError ? e.message : "A timestamp could not be read.");
+      }
+    }
+    if (shown.downloads.proofs.length === 0) delete shown.downloads;
+  }
+
+  const MARD = {
+    parse, canonical, checkWholeDocument, isSortKey, merkleRoot, auditPathRoot, checkFile, isIswc, isIsrc, isIpiName, isInstant, isContact,
+    isDate, sha256, hex, fromHex, ed25519Verify, checkKeyRecord, checkKeyFingerprint, filterWorks,
+    describeAttestation, usesText, routeText, USE_TYPES, USE_LABELS, MardError, b64encode, MAX_NESTING,
+  };
+  globalThis.MARD = MARD;
+
+  // ---------- the page ----------
+  if (typeof document === "undefined") return;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const SYMBOL = { "PASS": "✓", "FAIL": "✗", "NOTE": "i", "NOT CHECKED": "?" };
+  const CLASS = { "PASS": "v-pass", "FAIL": "v-fail", "NOTE": "v-note", "NOT CHECKED": "v-nc" };
+  const SHOW_ROWS = 200;
+  let trusted = [];
+  let defaults = [];
+  let lastText = null;
+  let current = null;
+  let runId = 0;
+
+  $("where-url").textContent = whereLoaded(String(globalThis.location && location.href));
+
+  // A page handed to the browser as data has no address worth printing in full.
+  function whereLoaded(href) {
+    if (/^(data|blob|about):/i.test(href)) {
+      return "no web address: its content was given to the browser directly (" + href.slice(0, href.indexOf(":") + 1) + ")";
+    }
+    return href.length > 300 ? href.slice(0, 300) + "… (" + href.length + " characters)" : href;
+  }
+
+  function renderKeys() {
+    const list = $("key-list");
+    list.replaceChildren();
+    trusted.forEach((record, index) => {
+      const li = el("li");
+      const text = el("span", record.holder + " - key ", "msg");
+      text.append(el("code", record.fingerprint), document.createTextNode(index < defaults.length ? " (built in)" : " (added for this session)"));
+      li.append(text);
+      if (index >= defaults.length) {
+        const rm = el("button", "Remove");
+        rm.type = "button";
+        rm.addEventListener("click", () => { trusted.splice(index, 1); renderKeys(); recheck(); });
+        li.append(rm);
+      }
+      list.append(li);
+    });
+  }
+  async function addKeys(text) {
+    const error = $("key-error");
+    error.textContent = "";
+    try {
+      const value = parse(text);
+      const records = Array.isArray(value) ? value : [value];
+      for (const r of records) {
+        await checkKeyFingerprint(r);
+        if (!trusted.some((t) => t.fingerprint === r.fingerprint)) trusted.push(r);
+      }
+      renderKeys();
+      recheck();
+    } catch (e) { error.textContent = "That is not a key record: " + (e && e.message); }
+  }
+  async function readText(file) {
+    const bytes = await file.arrayBuffer();
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  }
+  async function handleFile(file) {
+    $("busy").textContent = "";
+    try { lastText = await readText(file); } catch (e) {
+      lastText = null;
+      show({ ok: false, failed: true, rows: [{ verdict: "FAIL", message: "This file is not UTF-8 text." }], shown: { overall: "failed", overall_text: "A check failed" } });
+      return;
+    }
+    recheck();
+  }
+  async function recheck() {
+    if (lastText === null) return;
+    const mine = ++runId;
+    $("busy").textContent = "Checking...";
+    const result = await checkFile(lastText, trusted);
+    if (mine !== runId) return;
+    $("busy").textContent = "";
+    show(result);
+  }
+
+  function row(verdict, message) {
+    const li = el("li", undefined, CLASS[verdict]);
+    const tag = el("span", undefined, "tag");
+    tag.append(el("span", SYMBOL[verdict]), document.createTextNode(" " + verdict));
+    tag.firstChild.setAttribute("aria-hidden", "true");
+    li.append(tag, el("span", message, "msg"));
+    return li;
+  }
+  function download(name, bytes) {
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  function show(result) {
+    current = result;
+    $("results").hidden = false;
+    const overall = $("overall");
+    overall.className = result.shown.overall;
+    overall.textContent = (result.shown.overall === "failed" ? "✗ " : result.shown.overall === "passed" ? "✓ " : "? ") + result.shown.overall_text;
+    const rows = $("rows");
+    rows.replaceChildren(...result.rows.map((r) => row(r.verdict, r.message)));
+    const dl = result.shown.downloads;
+    $("downloads").hidden = !dl;
+    $("dl-buttons").replaceChildren();
+    if (dl) {
+      const a = el("button", "Download " + dl.name);
+      a.type = "button";
+      a.addEventListener("click", () => download(dl.name, dl.file));
+      const parts = [a];
+      dl.proofs.forEach((proof, k) => {
+        const b = el("button", "Download " + dl.name + ".ots" + (dl.proofs.length > 1 ? " (proof " + (k + 1) + " of " + dl.proofs.length + ")" : ""));
+        b.type = "button";
+        b.addEventListener("click", () => download(dl.name + ".ots", proof));
+        parts.push(b);
+      });
+      $("dl-buttons").append(...parts);
+    }
+    renderSummary(result.shown);
+  }
+
+  function item(dl, term, value) {
+    dl.append(el("dt", term));
+    const dd = el("dd");
+    if (value instanceof Node) dd.append(value); else dd.textContent = value;
+    dl.append(dd);
+  }
+  function renderSummary(shown) {
+    const box = $("summary");
+    box.replaceChildren();
+    $("works").hidden = true;
+    const d = shown.declaration;
+    if (!d) {
+      box.append(el("p", shown.untrusted ? "The contents are not shown, because the signer is not trusted." :
+        "Nothing to show: the file did not get far enough to be read as a declaration."));
+      return;
+    }
+    const dl = el("dl");
+    const who = d.declarant;
+    item(dl, "Declarant (their own statement)", who.name + ", " + (who.role === null ? "no role stated" : who.role.replace(/_/g, " ")) +
+      (who.identifiers.length ? "; IPI name number " + who.identifiers.map((i) => i.value).join(", ") : "; no identifiers given"));
+    item(dl, "Issuer", shown.trusted_holder + " (the name on your trusted list)");
+    if (d.issuer.name !== shown.trusted_holder) item(dl, "Issuer as the declaration names it", d.issuer.name);
+    item(dl, "Declared at", d.declared_at + " (as the issuer states it)");
+    item(dl, "Status", d.status === "withdrawn"
+      ? "Withdrawn: this declaration declares nothing and ends the stream's earlier declarations."
+      : "Active");
+    item(dl, "Territories", d.authority.territories.join(", "));
+    item(dl, "Blanket statement", d.catalog_default === null
+      ? "No blanket statement."
+      : USE_TYPES.map((k) => USE_LABELS[k] + ": " + (d.catalog_default.uses[k] === "reserved" ? "reserved" : "not stated")).join("; ") +
+        ". It covers every work the declarant controls in these territories, listed or not (confirmed " + d.catalog_default.confirmed_at + ").");
+    item(dl, "Licence requests", routeText(d.licensing_route) + ". A route is not a licence and not an offer.");
+    const att = el("div");
+    if (d.attestations.length === 0) att.textContent = "None. Nothing about the declarant has been checked by the issuer."; else {
+      const ul = el("ul");
+      d.attestations.forEach((a) => ul.append(el("li", describeAttestation(a))));
+      att.append(ul);
+    }
+    item(dl, "Attestations", att);
+    box.append(dl);
+    if (shown.kind === "proof" && shown.proof_type === "absence") {
+      box.append(el("p", "Not listed. Absence from the list is not clearance: a blanket statement still covers a work that is not listed. " +
+        "No work with the sort key " + shown.sort_key + " is listed.", "err"));
+      return;
+    }
+    renderWorks(shown);
+  }
+  function renderWorks(shown) {
+    $("works").hidden = false;
+    $("works-h").textContent = shown.kind === "proof" ? "The work this proof is about" : "Works (" + shown.work_count + ")";
+    $("filter").value = "";
+    drawWorks();
+  }
+  function drawWorks() {
+    if (!current || !current.shown.works) return;
+    const matches = filterWorks(current.shown.works, $("filter").value);
+    const shownRows = matches.slice(0, SHOW_ROWS);
+    const body = $("works-body");
+    body.replaceChildren(...shownRows.map((r) => {
+      const w = r.work;
+      const tr = el("tr");
+      tr.append(el("td", w.title), el("td", w.iswc === null ? "no ISWC" : w.iswc), el("td", w.components.join(" and ")),
+        el("td", usesText(w.uses)), el("td", w.embodied_in_isrcs.length ? w.embodied_in_isrcs.join(", ") : "none given"),
+        el("td", "licensing_route" in w ? routeText(w.licensing_route) : "As the declaration says"));
+      return tr;
+    }));
+    const total = current.shown.works.length;
+    $("works-count").textContent = total === 0 ? "No works are listed." :
+      "Showing " + shownRows.length + " of " + matches.length + (matches.length === total ? "" : " matching") + " works" +
+      (matches.length > SHOW_ROWS ? "; " + (matches.length - SHOW_ROWS) + " more are not shown. Use the filter to narrow the list." : ".");
+  }
+
+  function wire() {
+    try { defaults = [parse($("default-keys").textContent)]; } catch (e) { defaults = []; }
+    trusted = defaults.slice();
+    renderKeys();
+    if (!(globalThis.crypto && globalThis.crypto.subtle)) {
+      $("busy").textContent = "This browser cannot run the checks at this address. Save the page and open it from your own disk, or use an https address.";
+      $("busy").className = "err";
+    }
+    const file = $("file");
+    file.addEventListener("change", () => { if (file.files[0]) handleFile(file.files[0]); });
+    const drop = $("drop");
+    drop.addEventListener("click", () => file.click());
+    drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (e) => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (!files || files.length !== 1) { $("busy").textContent = "Drop one file at a time."; return; }
+      handleFile(files[0]);
+    });
+    $("key-add").addEventListener("click", () => addKeys($("key-text").value));
+    $("key-files").addEventListener("change", async (e) => {
+      for (const f of e.target.files) { try { await addKeys(await readText(f)); } catch (err) { $("key-error").textContent = "Could not read " + f.name + "."; } }
+      e.target.value = "";
+    });
+    let timer = null;
+    $("filter").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(drawWorks, 150); });
+  }
+  wire();
+})();
+</script>
+</body>
+</html>

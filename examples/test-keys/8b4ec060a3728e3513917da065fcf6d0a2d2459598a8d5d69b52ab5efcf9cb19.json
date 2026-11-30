@@ -1,0 +1,7 @@
+{
+  "algorithm": "ed25519",
+  "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+  "holder": "Example test issuer key (not a real issuer's)",
+  "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+  "valid_from": "2026-01-01"
+}

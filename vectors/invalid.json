@@ -1,0 +1,5013 @@
+{
+  "cases": [
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Changed",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "work-changed",
+      "why": "a work was changed after signing"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          }
+        ]
+      },
+      "name": "work-removed",
+      "why": "a work was removed after signing"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Someone Else",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "declaration-changed",
+      "why": "the declaration was changed after signing"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIEA72pxuskl9wn+nBFMYEYL9uRyz9udRL2K3xaYE1Jg/wEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "timestamp-for-another-file",
+      "why": "the timestamp proof is for other bytes"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "6ddbf302b17907ab95b58e27df32eeb3c00ebfea2a681c4c476634df3fa45db3",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "Z3MrSbp+xrwJ5hnShYWfeCkWP71d+4Sgpq8hY6ustsBXmdU3GH8h3u5GPs1Kua9V5HZ109RnZmVRXWTrxKTEBw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI6Am+fhS4ud1RZTQ6cpTtXBqWO+6AZc/9a/XImoU+jxbwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "works-out-of-order",
+      "why": "the works are not in sort key order"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "a7ff366933838792cc570196abfe579833a45919b9cf0a3f19233aa3d7946bdd",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "ObDfEoA5fbLUGLxwL9pJiRsF42/n7lsgH1GPkbnqu7jYRPWAoBTMGiA5ZcCHnkX55TVUZHoSL5aHae/gIqNCDw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIty6TekUY/kLV8iGDa3rGUQjKgvnNS2hxIhbbYMiS5oXwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "sort-key-repeated",
+      "why": "two works share a sort key"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "4d2bfb6a851085c2b04c3efb8d6ae99a0d1bd58fcdf9a273b5200faad6f5109f",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "232Ha9rN5mYfQFgNnSxTlX6CDFSBpUWyUjupCl+37Jfm73QHJ2lLfpj4Iyddjh+BRcdwHCl5T49ZpRwoq+cdCg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEItv7IGKHb+yE45dlCZqCJVpXA2Lt/NigetoqCQ71JIBXwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246802",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246802",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "iswc-check-digit",
+      "why": "an ISWC has a wrong check digit"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "4b37e1c35302d793407cc9eb5e9c218476913ca4b9abdc18eca4c30cc658c94f",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "9Dap2lKOxgX+7FPalOnVxAf8F88ujlccxJysMQbUUXxDKXfRmagjF1d+O8lWN9zDCdo4+XQ+gvBLZyU8s2cuBA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI3TQhmJq+4xTtvDLQ3XaymUSk9e/LfTEkN5t1rxqipUTwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0000000032",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "sort-key-not-the-iswc",
+      "why": "a sort key is not its work's ISWC"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "cebc3a8991b080d3c5615af98257432bb7073a46f79ad90adc47e32c495e4c6e",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "vg/bp1OZ3KoiPHGUN5XiNDo1ay4/Kj/RhdP4F7W6BrqZTbcZP1RvvkJh6ULAtzN0wKmCnWiz+GQOO56zQRbPBA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIEiGQmtxNiX0ZUT4pWyocY8Q9jxvcHV0W79ZbfUxZcSjwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Café",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "title-not-nfc",
+      "why": "a title is not in NFC"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "4294c5d8a9c9758ebdef4cb6d1d80f88a105a2ae55caed7b9c23b43df41eba41",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "FOQPGWqHLo+1SGq2a9XJq/FuSG5VSB9RY2N4DKVidEkCimpevKT4AnDOyKKTdeIVknS9nZ1Niv68Cpvj5B2vCQ==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEICgyUjbT8bW2EGtKiwKd8B/hmkdTsgPkY4Z8d82xQwojwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "USRC17607839",
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "isrcs-not-sorted",
+      "why": "ISRCs are not ascending"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "9caff3309156b1cf4747c61464e4f18ea4802344472f40cf456b91a032dd9e18",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "6goYgX+TWBP1xRIxuAZfmD+frkc+okb2XjyaVphWzNEp5xTXtrLZF1HVTYYRKkm+XhgMbFKbwtD2lbdodl7KCA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEID5SnWbPCmnwOhV9z3OOSju5dBa2VF4zvlmGLvPt2Q+jwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers": [
+                "Example Writer One"
+              ],
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "writers-in-clear",
+      "why": "a work names its writers"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "e9a0249f1c28c586c42f35487ebdfdcd0b67af2ffda987c1ad3ae35edf665307",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "lZMGro4yJVAmpaJK26gWLBK7u8oCqjYxsH7gS1Xw2yfsmJTycvUiSY/XMLObix2rzM9sPmz7Cyfzf/o8FIZHBQ==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIklZSrlHspUY3wEe6uYIfX6yytwuBmpjCkPBwHk0iPLbwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "allowed_under_licence",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "use-value-unknown",
+      "why": "a use has a value outside the format"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "a8927bb52b0b008613c75942e6a0d852485683f11ca4240a7e7b24401174c22f",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "Xsn5CWwRfdSep9MDX7dwpQctWSrzzwFz86R+MOBfDYLzlZe0JqvHCABgn3HZXpUCa/Ba9mAf+1AAzBox3bzlCg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIqQ7J5Iot72x4f5+a0MrcT5dN1GVdF+zcrLcnALpoCe/wEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "licensing_route": {
+                "enquiries": "closed"
+              },
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "work-route-repeats",
+      "why": "a work repeats the declaration's route"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "not_stated",
+              "UseForTrainingGenerativeAI": "not_stated",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "vYeXUpxZJrvgCdYdH8xQmCDEWOn9FD13Hl5FEmPaIQF1oIcWrXUU1Wgm/w9TFBAyDvkZUngZLfubpN9te1s7AA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIex/7y/D9EeoKL5FMeFMxi+lKDb0NS1vrMa4S5wxwnUbwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "default-reserves-nothing",
+      "why": "catalog_default reserves nothing"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": null,
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "zNpKC5gGA/w2k2ni97TZ0/hkcoLUen2W2iKiqMSiwI5spA//3H6y7EgIrB4hz0pG0sq0ZNM19JFKalQPgSsoCw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI46cCm/GvVimtwQTdgerLom3bX0WuH6n9nLGhh37z7IHwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "nothing-declared-work",
+      "why": "a work with nothing declared, and no blanket statement"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "withdrawn",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "TXbvK9fQ1TWttcqrZ6TGDnPSQ1h91utwQFH6AcbvnxYoNYtEc31AKo3Ccj5tCnPKThop3rn3TuVOgK1mwVswBg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIBXSKvehsUJTB+9qhkyG9q6gYfObYTw793ZtCqS5KBxXwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "withdrawn-with-works",
+      "why": "a withdrawn declaration lists works"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "note": "x",
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "+RMQ/DektetY+DVV8labp5cPdp8rET+2vFv+zNuJ0B7M5XFKFTHQSJBPQX1RDXPtYszNZhaAa3X2RInOGZuQDw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI+RG/NXK2t3NsrKiTIpjhHCf7V02f76nzwqEm9KYNwuTwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "unknown-member",
+      "why": "the declaration has a member the format does not"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": "label"
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "pYG2v62Swb4PliP0GpRJKddnJ39bXw0/BhYMjQ2xXbaxtEI6X8Mqb4hUdWv4rUI6gG5czKAruRIrbcXiAuucDA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI7M40csEtAlH9lI6cU6+sK0WYSHgBmoczLVnOVAq2bKPwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "role-unknown",
+      "why": "the declarant's role is not one the format has"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing"
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "ovpu04bg0BCpcmV2Mh+ZHAlE66jUXid9YGOk//J4t3dH+GKz3f/tcA7TInb2QJ7I++b3BpmWOImixZIVyI7SDg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIysDWOSc/EPuJkR5Pe05SKiMuUA9iRjMbUPhmCTALX6fwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "role-missing",
+      "why": "the declarant has no role member (not stated is null)"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [
+            {
+              "checked_at": "2026-12-10",
+              "details": {
+                "society": {
+                  "name": "X"
+                }
+              },
+              "type": "society_acknowledgement",
+              "value": "Example Society"
+            }
+          ],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "otQyuB2o7ZUM9iXzn4DHoHsUmnCepFR2yGYR3DdhQ1qey0jlXJT4aKH6aUfkuyI99kD8puNPIz9733z/bfmeBw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIuLnjkrP0/GTGhhAJvPLJcWm5oI8rVJO0jj9xTSzo/8/wEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "details-nested",
+      "why": "an attestation's details are not flat"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [
+            {
+              "checked_at": "2026-12-10",
+              "details": {},
+              "type": "society_acknowledgement",
+              "value": "Example Society"
+            }
+          ],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "5mjTSOgeSWNG81SJ1yFihKZ+VOsZ4hvZAwwuBYT6OEDOjDNLIsUkuLnxqQfvXHY2Zd2MwFVrYy3Zp9p0zLB/CQ==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIQ+SWLK+o7+lQJEvFcdG5HWkQNLv29GsNtEz6oqKjOxLwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "details-empty",
+      "why": "an attestation's details are empty"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [
+            {
+              "checked_at": "2026-12-10",
+              "details": {
+                "Works": 1
+              },
+              "type": "society_acknowledgement",
+              "value": "Example Society"
+            }
+          ],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "Q7wjv/kI1gJpaVVoF8PiRvevqafouyhU0bcE+mvu59cc6FHqSMxUaVb74a0XlOiGv4sSNIah+7tvEEQC805xDw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIcaiXaAzBTNpW10VpTV7xUiYHi2hRO5jnZebKM5FmJAvwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "details-name",
+      "why": "a details name is not lower case letters, digits and underscores"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example\nPASS        a forged line",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "su18V/OnlssXFI4S9Kj59OmUz0H8I3ttUfrvtHYp5X5apWdqaeWc9aYP0BHMfpLOUf/ZwGd2pDlRpeYzCiPgAQ==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIb+NJM1h7yRbiU67K7IMDTK38gPsPIZjZEQ8CMoIcaRvwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "name-line-break",
+      "why": "the declarant's name holds a line break (it would add a report line)"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "9f3f9db35c6c4b2c3f413b5a683dff331f5c4d4da5706a2221114784f1d25feb",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3oxSjEwOhBu4x3HA/B+5PKWTW6hWwZ9/fEcV7XmT4vhpiJ79xIPIjkkRzcy2fB8tQ5seoDd7d85UxLNkOarQDg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIUq6/Wmb0Yu4c4W8XaMgsYMCFVa3hs3Lb9ShBlF4R1nfwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern ‮eniL",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "title-direction-override",
+      "why": "a title holds a right-to-left override"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example key\u0007",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "holder-control-character",
+      "why": "the key record's holder holds a control character"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          },
+          {
+            "note": "a⁦b",
+            "type": "later-type"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "timestamp-unknown-direction-mark",
+      "why": "a timestamp of a type not known holds a direction isolate"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          },
+          {
+            "deep": [
+              [
+                [
+                  [
+                    [
+                      [
+                        [
+                          [
+                            [
+                              [
+                                [
+                                  [
+                                    [
+                                      [
+                                        [
+                                          [
+                                            [
+                                              [
+                                                [
+                                                  [
+                                                    [
+                                                      [
+                                                        [
+                                                          [
+                                                            [
+                                                              [
+                                                                [
+                                                                  [
+                                                                    [
+                                                                      [
+                                                                        1
+                                                                      ]
+                                                                    ]
+                                                                  ]
+                                                                ]
+                                                              ]
+                                                            ]
+                                                          ]
+                                                        ]
+                                                      ]
+                                                    ]
+                                                  ]
+                                                ]
+                                              ]
+                                            ]
+                                          ]
+                                        ]
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "type": "later-type"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "timestamp-unknown-too-deep",
+      "why": "a timestamp of a type not known nests arrays past the limit of 32"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "contact": "javascript:alert(1)//@a.b",
+            "enquiries": "direct"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "vOrC2mv89SNdRXQL2JebIgrw6foP6BMAzalM7vr0tACYg6o90ksF+LVbXaqa+1COADf/0o6iw1HTkXV4yy9jDg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI3mciazaEB5Gynarm2GqXPJLnKvTN42RRc8+eabaufH/wEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "contact-is-a-script",
+      "why": "the licensing contact is not an https address or an email address"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "contact": "http://example.com",
+            "enquiries": "direct"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "Wznf8tLeaeUj1KB30UAD38DVKxQTZ0shcU2nrj+cvKO0ITAzvzpjCwNiQovBaw40SQ3nWKUHLTox83RjlL0gDw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI5GSK1e4Zk3WxUKVJwk2MzlMKEYBuPVcxzgDI3LadO/zwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "contact-plain-http",
+      "why": "the licensing contact is a plain http address"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "contact": "https://user:pass@example.com",
+            "enquiries": "direct"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "KGmHOlno/kK0jecLOKWxoHTBGKX6NdI3R5ju8FbSJ907fZh5eI1rCd0Bqj0KA50joqcqRI6ILHInVx0s66P7Bg==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEI/kjFVHNbeNhTiptmygLz6bbEtJQNzt9jdIRH0EM8ianwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "contact-with-a-password",
+      "why": "the licensing contact is an address with a user and password part"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "725251e76013cec8fbdf471161cd998913f4b50fac652a961ee34b75b176153c",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "z8I3EGLmCOvaYK+8XzTGICPdzdGU4SnrqrKRRD6YIpCTtGGJnRQGOIaJymtgsE7FDKipaYKIvqdIt0OFejlCAw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIP0yDyzb6aymJgOMbqRg2SEzSRKBdCuAhkvHbl9snBxTwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music,lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "components-joined",
+      "why": "components is one joined string, not a list of the two words"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": "00000000-0000-4000-8000-000000000001",
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "+ZsxdHIkb1t5yhRxC+Z4e5L5pkwGUnj5RCRLHOfjVz5yz2q0Ci5fjYyqpeyg7zZHDBhQWyiuWYzfT99liPPsDw==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIqO8JlmEd7vJNA3hD1Q+uUUGL8k6LlhJ2FDKRbfcbZLzwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "supersedes-itself",
+      "why": "the declaration names itself as the one it replaces"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Café key",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "holder-not-nfc",
+      "why": "the key record's holder is not in NFC (the rule covers the whole file)"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          },
+          {
+            "note": "Café",
+            "type": "later-type"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "timestamp-unknown-not-nfc",
+      "why": "a timestamp of a type not known holds text that is not in NFC"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "note": "x",
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "timestamp-extra-member",
+      "why": "an OpenTimestamps entry has a member besides type and proof"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-bundle/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DB==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ],
+        "works": [
+          {
+            "salt": "804ed7c47e575e36fa4b1f82febb6694",
+            "sort_key": "iswc:T0000000010",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": "T0000000010",
+              "title": "Northern Line",
+              "uses": {
+                "UseForDataMining": "not_stated",
+                "UseForTrainingGenerativeAI": "not_stated",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          },
+          {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          {
+            "salt": "e746f185587ace789553e02128af78ac",
+            "sort_key": "local:w-0002",
+            "work": {
+              "components": [
+                "music"
+              ],
+              "embodied_in_isrcs": [],
+              "iswc": null,
+              "title": "Écoute la pluie",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": null
+            }
+          }
+        ]
+      },
+      "name": "signature-base64-spelling",
+      "why": "the signature is base64 in another spelling of the same bytes"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "audit_path": [
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+          ],
+          "leaf": {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          "leaf_index": 1,
+          "type": "inclusion"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "proof-path-changed",
+      "why": "an audit path hash was changed"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "audit_path": [
+            "02792f5e28f96efcf0b8a9c1b88de6f7147aadbfc898092c935b3ce81c9fec53",
+            "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+          ],
+          "leaf": {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Harbour Lights",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          "leaf_index": 0,
+          "type": "inclusion"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "proof-wrong-index",
+      "why": "the leaf is not at that index"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "audit_path": [
+            "02792f5e28f96efcf0b8a9c1b88de6f7147aadbfc898092c935b3ce81c9fec53",
+            "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+          ],
+          "leaf": {
+            "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+            "sort_key": "iswc:T0345246801",
+            "work": {
+              "components": [
+                "music",
+                "lyrics"
+              ],
+              "embodied_in_isrcs": [
+                "GBAYE2600123"
+              ],
+              "iswc": "T0345246801",
+              "title": "Changed",
+              "uses": {
+                "UseForDataMining": "reserved",
+                "UseForTrainingGenerativeAI": "reserved",
+                "UseForTrainingNonGenerativeAI": "not_stated"
+              },
+              "writers_commitment": "16db5f5cedef83e9c77faa459be90273eb0d2059bf22eb3bd3cd4876a83ab8da"
+            }
+          },
+          "leaf_index": 1,
+          "type": "inclusion"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "proof-work-changed",
+      "why": "the proven work was changed"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "left": {
+            "audit_path": [
+              "77e573c2559ef5ec04b65aed41ed4d07af77a717e310014bd4bdd23ad55c69aa",
+              "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+            ],
+            "leaf": {
+              "salt": "804ed7c47e575e36fa4b1f82febb6694",
+              "sort_key": "iswc:T0000000010",
+              "work_sha256": "230a23e86cd663f3d05675302aa60c660a641cfa1153e9f56edcdd1ff5ed4e7d"
+            },
+            "leaf_index": 0
+          },
+          "right": {
+            "audit_path": [
+              "9ada3b2bcad52c790c94024b6e24d090406d8c42e3e05294205811e0ca02bdfa"
+            ],
+            "leaf": {
+              "salt": "e746f185587ace789553e02128af78ac",
+              "sort_key": "local:w-0002",
+              "work_sha256": "6c1f76985d0eb02a5d11efb310cbaeb29b0fb5b6b17d304bd967a220de608cb8"
+            },
+            "leaf_index": 2
+          },
+          "sort_key": "iswc:T0345246801",
+          "type": "absence"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "absence-of-a-listed-work",
+      "why": "the neighbours are not next to each other"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "left": {
+            "audit_path": [
+              "77e573c2559ef5ec04b65aed41ed4d07af77a717e310014bd4bdd23ad55c69aa",
+              "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+            ],
+            "leaf": {
+              "salt": "804ed7c47e575e36fa4b1f82febb6694",
+              "sort_key": "iswc:T0000000010",
+              "work_sha256": "230a23e86cd663f3d05675302aa60c660a641cfa1153e9f56edcdd1ff5ed4e7d"
+            },
+            "leaf_index": 0
+          },
+          "right": {
+            "audit_path": [
+              "02792f5e28f96efcf0b8a9c1b88de6f7147aadbfc898092c935b3ce81c9fec53",
+              "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+            ],
+            "leaf": {
+              "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+              "sort_key": "iswc:T0345246801",
+              "work_sha256": "7f0c231ef27efb3e834eee31165820fe8b9498fd6b6f809142cd20cfb8f8f566"
+            },
+            "leaf_index": 1
+          },
+          "sort_key": "iswc:T0000000009",
+          "type": "absence"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "absence-wrong-side",
+      "why": "the left neighbour does not sort before the key"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "left": {
+            "audit_path": [
+              "02792f5e28f96efcf0b8a9c1b88de6f7147aadbfc898092c935b3ce81c9fec53",
+              "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+            ],
+            "leaf": {
+              "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+              "sort_key": "iswc:T0345246801",
+              "work_sha256": "7f0c231ef27efb3e834eee31165820fe8b9498fd6b6f809142cd20cfb8f8f566"
+            },
+            "leaf_index": 1
+          },
+          "right": {
+            "audit_path": [
+              "9ada3b2bcad52c790c94024b6e24d090406d8c42e3e05294205811e0ca02bdfa"
+            ],
+            "leaf": {
+              "salt": "e746f185587ace789553e02128af78ac",
+              "sort_key": "local:w-0002",
+              "work_sha256": "6c1f76985d0eb02a5d11efb310cbaeb29b0fb5b6b17d304bd967a220de608cb8"
+            },
+            "leaf_index": 2
+          },
+          "sort_key": "iswc:T0345246802",
+          "type": "absence"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "absence-iswc-check-digit",
+      "why": "the key asked about is an ISWC with a wrong check digit"
+    },
+    {
+      "document": {
+        "declaration": {
+          "attestations": [],
+          "authority": {
+            "territories": [
+              "world"
+            ]
+          },
+          "catalog_default": {
+            "confirmed_at": "2026-12-10T11:58:00Z",
+            "uses": {
+              "UseForDataMining": "reserved",
+              "UseForTrainingGenerativeAI": "reserved",
+              "UseForTrainingNonGenerativeAI": "not_stated"
+            }
+          },
+          "declarant": {
+            "identifiers": [],
+            "name": "Example Music Publishing",
+            "role": null
+          },
+          "declaration_id": "00000000-0000-4000-8000-000000000001",
+          "declared_at": "2026-12-10T12:00:00Z",
+          "format": "mard/0.2",
+          "issuer": {
+            "name": "Example Issuer (test key)",
+            "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+          },
+          "licensing_route": {
+            "enquiries": "closed"
+          },
+          "status": "active",
+          "stream": "example-stream-one",
+          "supersedes": null,
+          "works_commitment": {
+            "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+            "tree": "rfc6962-sha256",
+            "work_count": 3
+          }
+        },
+        "format": "mard-proof/0.2",
+        "issuer_key": {
+          "algorithm": "ed25519",
+          "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+          "holder": "Example test issuer key (not a real issuer's)",
+          "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+          "valid_from": "2026-01-01"
+        },
+        "proof": {
+          "left": {
+            "audit_path": [
+              "77e573c2559ef5ec04b65aed41ed4d07af77a717e310014bd4bdd23ad55c69aa",
+              "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+            ],
+            "leaf": {
+              "salt": "804ed7c47e575e36fa4b1f82febb6694",
+              "sort_key": "iswc:T0000000010",
+              "work_sha256": "230a23e86cd663f3d05675302aa60c660a641cfa1153e9f56edcdd1ff5ed4e7d"
+            },
+            "leaf_index": 0
+          },
+          "right": null,
+          "sort_key": "iswc:T0000000032",
+          "type": "absence"
+        },
+        "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+        "timestamps": [
+          {
+            "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+            "type": "opentimestamps"
+          }
+        ]
+      },
+      "name": "absence-one-neighbour-hidden",
+      "why": "a neighbour that exists is left out"
+    }
+  ],
+  "format": "mard-invalid/0.2"
+}

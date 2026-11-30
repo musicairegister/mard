@@ -1,0 +1,84 @@
+{
+  "declaration": {
+    "attestations": [],
+    "authority": {
+      "territories": [
+        "world"
+      ]
+    },
+    "catalog_default": {
+      "confirmed_at": "2026-12-10T11:58:00Z",
+      "uses": {
+        "UseForDataMining": "reserved",
+        "UseForTrainingGenerativeAI": "reserved",
+        "UseForTrainingNonGenerativeAI": "not_stated"
+      }
+    },
+    "declarant": {
+      "identifiers": [],
+      "name": "Example Music Publishing",
+      "role": null
+    },
+    "declaration_id": "00000000-0000-4000-8000-000000000001",
+    "declared_at": "2026-12-10T12:00:00Z",
+    "format": "mard/0.2",
+    "issuer": {
+      "name": "Example Issuer (test key)",
+      "signing_key": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19"
+    },
+    "licensing_route": {
+      "enquiries": "closed"
+    },
+    "status": "active",
+    "stream": "example-stream-one",
+    "supersedes": null,
+    "works_commitment": {
+      "root": "91ab7cfedada36f274503d665f9225069f46d108d246627fd7f07d7fc474fab9",
+      "tree": "rfc6962-sha256",
+      "work_count": 3
+    }
+  },
+  "format": "mard-proof/0.2",
+  "issuer_key": {
+    "algorithm": "ed25519",
+    "fingerprint": "8b4ec060a3728e3513917da065fcf6d0a2d2459598a8d5d69b52ab5efcf9cb19",
+    "holder": "Example test issuer key (not a real issuer's)",
+    "public_key": "1eZDVIUnMDdoCjSBvISmSiEJDBbJAVE6TgFvCd+Qp74=",
+    "valid_from": "2026-01-01"
+  },
+  "proof": {
+    "left": {
+      "audit_path": [
+        "77e573c2559ef5ec04b65aed41ed4d07af77a717e310014bd4bdd23ad55c69aa",
+        "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+      ],
+      "leaf": {
+        "salt": "804ed7c47e575e36fa4b1f82febb6694",
+        "sort_key": "iswc:T0000000010",
+        "work_sha256": "230a23e86cd663f3d05675302aa60c660a641cfa1153e9f56edcdd1ff5ed4e7d"
+      },
+      "leaf_index": 0
+    },
+    "right": {
+      "audit_path": [
+        "02792f5e28f96efcf0b8a9c1b88de6f7147aadbfc898092c935b3ce81c9fec53",
+        "7c7cfd539115f90440c548563e982228136df121e98822fa4e7489787389b001"
+      ],
+      "leaf": {
+        "salt": "b43e1e54cfcc37df6455f681edd3d1c2",
+        "sort_key": "iswc:T0345246801",
+        "work_sha256": "7f0c231ef27efb3e834eee31165820fe8b9498fd6b6f809142cd20cfb8f8f566"
+      },
+      "leaf_index": 1
+    },
+    "sort_key": "iswc:T0000000032",
+    "type": "absence"
+  },
+  "signature": "3f6/I/99m384/d//Yz04jSby3W5Gvh6iC7VWiLUeAjoyOQv3PMmK4HFgVecvyXCVTRrkrAczDcb3zLWluzj8DA==",
+  "timestamps": [
+    {
+      "proof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIIx85ZzFp6xJZ50dXQrMWRaTcCihrejbt682aU9YbGUnwEAAAAAAAAAAAAAAAAAAAAAAIAIPf4w0u+QyOISBodHRwczovL2NhbGVuZGFyLmV4YW1wbGUuaW52YWxpZA==",
+      "type": "opentimestamps"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# The only dependency besides the Python 3.11+ standard library.
+cryptography==50.0.2
+# Timestamps are stamped with any OpenTimestamps tool (for example `pip install opentimestamps-client`);
+# the tools here read the proofs themselves and need no client.
