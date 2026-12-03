@@ -21,3 +21,9 @@ A retired key gets a record in `retired/<fingerprint>.json` (with `fingerprint`,
 `date` and `reason`). From that date the key signs nothing, and a checker accepts the
 key's declarations only when a timestamp dates the signed file before it. Keep your
 copy of this folder up to date so your checker sees retirements.
+
+## The register's own key
+
+The `register/` folder holds the key record of the Music AI Register's checkpoint key
+(`REGISTER.md` section 5.1). It is not an issuer key: it signs the register's log
+checkpoints and nothing else, and a declaration signed with it is refused.

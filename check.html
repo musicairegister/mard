@@ -868,7 +868,7 @@ th { background: var(--panel); }
       return;
     }
     const digest = await sha256(signedFile);
-    shown.downloads = { name: d.declaration_id + ".mard.json", file: signedFile, proofs: [] };
+    shown.downloads = { name: d.declaration_id + ".mard-signed.json", file: signedFile, proofs: [] };
     for (const t of timestamps) {
       if (t.type !== "opentimestamps") {
         add("NOT CHECKED", "A timestamp of the type '" + t.type + "' is not one this page knows, so it was not checked.");

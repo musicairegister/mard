@@ -297,3 +297,17 @@ to works by a Merkle root; uses RFC 8785; and checks ISWC, ISRC and IPI forms.
 A 0.2 declaration's `supersedes` may name a declaration signed in the 0.1 draft format,
 so a stream begun under the draft keeps one chain; a checker does not read the 0.1 file
 it names.
+
+## 13. File names
+
+A name is not part of the format: a checker reads a file's bytes and takes no account of
+what the file is called. These endings are recommended, so that people and tools can
+tell the files apart:
+
+| File | Ending |
+|---|---|
+| A bundle (section 9) or a proof (section 10) | `.mard.json` |
+| The signed declaration file (section 7) | `.mard-signed.json` |
+| An OpenTimestamps proof for the signed file (section 8) | the signed file's name, then `.ots` |
+
+A register may serve the same files under names of its own.

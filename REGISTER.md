@@ -1,0 +1,278 @@
+# The Music AI Register: its files
+
+The Music AI Register (`https://musicairegister.org`) is one place MARD files are kept.
+It is a set of files at fixed addresses. Every file can be checked on its own with the
+tools in this repository, so a reader does not have to trust the host, and anyone may
+mirror the files as they are. This document is the normative text for those files.
+`SPEC.md` is the normative text for the MARD files themselves; words defined there
+(canonical, instant, hash, text, the signed declaration file, the bundle, a proof) mean
+the same here.
+
+The register states what was declared, by whom, with what evidence, and when. It does
+not judge who owns a work. **Finding nothing in the register for a work is not clearance
+to use it**: a blanket statement covers works that are not listed, and a rights holder
+may have declared nothing.
+
+## 1. What is published
+
+A declaration is published when its issuer asks for it. The register accepts a bundle
+only when it checks (`SPEC.md` sections 9 and 11) against the register's list of issuer
+keys. Publication is not part of the signed declaration: the log (section 5) records
+what was published and when.
+
+Declarations of one `stream` form a chain through `supersedes`. A stream's **current**
+declaration is the published one that no other published declaration of the stream
+supersedes. A declaration's **standing** is one of:
+
+| Standing | Meaning |
+|---|---|
+| `current` | The stream's current declaration, with `status` `active` |
+| `withdrawn` | The stream's current declaration, with `status` `withdrawn` |
+| `replaced` | A later published declaration of the stream supersedes it |
+
+Only a stream's current declaration, when `active`, appears in the identifier files
+(section 3) and the bulk files (section 4). Earlier declarations keep their own files
+(section 2): they are dated evidence of what was said then.
+
+A declaration is **checked** when it carries at least one attestation (`SPEC.md` section
+4.4), and **unchecked** otherwise. The register never says "verified": an attestation
+proves only what it names.
+
+## 2. One declaration
+
+`<id>` is the `declaration_id`, in lower case.
+
+| Address | Content |
+|---|---|
+| `/d/<id>` | A page for people: what the declaration says, its standing, its evidence, and links to the files below |
+| `/d/<id>/declaration.json` | The bundle (`mard-bundle/0.2`) |
+| `/d/<id>/signed.json` | The signed declaration file, byte for byte. The timestamps and the log entry are over these bytes |
+| `/d/<id>/signed.json.ots` | The OpenTimestamps proof for `signed.json`, as a file, when the bundle carries one |
+
+`signed.json` never changes. `declaration.json` changes only in its `timestamps`, and
+`signed.json.ots` is replaced, when a pending proof is completed. The page is rewritten
+when the standing changes.
+
+| Address | Content |
+|---|---|
+| `/s/<stream>/latest.json` | The stream's current declaration |
+
+`latest.json` is a JSON object with exactly:
+
+| Member | |
+|---|---|
+| `format` | `"mar-stream/1"` |
+| `stream` | The stream |
+| `declaration_id` | The current declaration |
+| `status` | Its `status`: `"active"` or `"withdrawn"` |
+| `declared_at` | Its `declared_at` |
+| `signed_sha256` | The hash of its `signed.json` |
+| `page` | `"/d/<id>"` |
+| `bundle` | `"/d/<id>/declaration.json"` |
+
+A declaration names its stream, so a reader holding any declaration can ask whether a
+later one has replaced it.
+
+## 3. One identifier
+
+| Address | Content |
+|---|---|
+| `/iswc/<ISWC>.json` | Every current, active declaration that lists a work with this ISWC |
+| `/isrc/<ISRC>.json` | Every current, active declaration that lists a work with this ISRC in `embodied_in_isrcs` |
+
+`<ISWC>` is written as in a MARD file (`T` and ten digits, the last a valid check
+digit); `<ISRC>` as twelve characters in capitals. The file is a JSON object with
+exactly:
+
+| Member | |
+|---|---|
+| `format` | `"mar-identifier/1"` |
+| `scheme` | `"iswc"` or `"isrc"` |
+| `value` | The identifier |
+| `not_clearance` | The fixed text of section 7 |
+| `declarations` | A list, ordered by `declared_at` then `declaration_id`, never empty |
+
+Each entry of `declarations` is exactly:
+
+| Member | |
+|---|---|
+| `declaration_id` | |
+| `checked` | `true` or `false` (section 1) |
+| `page` | `"/d/<id>"` |
+| `proof` | An inclusion proof (`mard-proof/0.2`, `SPEC.md` section 10) for the work |
+
+The proof carries the signed declaration, its signature, the issuer's key record and the
+timestamps, so the entry checks with nothing else. The file changes only when a declaration
+that lists the identifier is published, replaced, withdrawn or removed, or a timestamp
+proof is completed. A declaration that lists the
+identifier on more than one work has one entry per work.
+
+There is no file for an identifier nothing lists. The address then answers 404, with a
+JSON object of `format` `"mar-identifier/1"`, `scheme`, `value`, `not_clearance` and an
+empty `declarations`. A blanket statement names no works, so it is in no identifier
+file: section 4.2 lists them.
+
+## 4. Bulk files
+
+Built together, after every publication and once a night. A reader downloads them and
+checks its own lists locally; nothing is sent to the register.
+
+| Address | Content |
+|---|---|
+| `/bulk/index-all.csv`, `/bulk/index-all.parquet` | One row per identifier per listed work, from every current, active declaration |
+| `/bulk/index-checked.csv`, `/bulk/index-checked.parquet` | The same, from checked declarations only |
+| `/bulk/declarations-all.csv`, `/bulk/declarations-all.parquet` | One row per stream: its current declaration, active or withdrawn |
+| `/bulk/declarations-checked.csv`, `/bulk/declarations-checked.parquet` | The same, checked declarations only |
+| `/bulk/manifest.json` | The hash of each bulk file, and the log the build saw |
+
+A CSV file is UTF-8 with no byte order mark, a header row, `\n` line ends, and fields
+quoted as RFC 4180 says when they hold a comma or a double quote. A value is written as
+declared: the file is for programs, and a spreadsheet may read a value that starts with
+`=`, `+`, `-` or `@` as a formula. A Parquet file holds the same rows in the same order,
+every column a string.
+
+### 4.1 The index
+
+Columns, in this order. Rows are ordered by `scheme`, `value`, `declared_at`,
+`declaration_id`, `leaf_index`.
+
+| Column | |
+|---|---|
+| `scheme` | `iswc` or `isrc` |
+| `value` | The identifier |
+| `declaration_id` | |
+| `stream` | |
+| `declarant_name` | |
+| `declared_at` | |
+| `title` | The work's title |
+| `iswc` | The work's ISWC, or empty |
+| `components` | `music`, `lyrics` or `music+lyrics` |
+| `use_for_data_mining` | `reserved` or `not_stated`: the work's own `uses` |
+| `use_for_training_generative_ai` | |
+| `use_for_training_non_generative_ai` | |
+| `enquiries` | `closed`, `direct` or `via_society`: the work's `licensing_route` when it has one, otherwise the declaration's |
+| `contact` | The contact when `enquiries` is `direct`, otherwise empty |
+| `society` | The society when `enquiries` is `via_society` and one is named, otherwise empty |
+| `checked` | `true` or `false` |
+| `leaf_index` | The work's position in the declaration's tree |
+| `page` | `/d/<id>` |
+
+A work with an ISWC and three ISRCs has four rows.
+
+### 4.2 The declarations
+
+Columns, in this order. Rows are ordered by `declared_at`, `declaration_id`.
+
+| Column | |
+|---|---|
+| `declaration_id` | |
+| `stream` | |
+| `status` | `active` or `withdrawn` |
+| `declared_at` | |
+| `declarant_name` | |
+| `declarant_role` | The role, or empty |
+| `ipi_names` | The declarant's IPI name numbers, ascending, joined by `;`, or empty |
+| `territories` | `world`, or the country codes joined by `;` |
+| `default_use_for_data_mining` | The blanket statement's value, or empty when there is none |
+| `default_use_for_training_generative_ai` | |
+| `default_use_for_training_non_generative_ai` | |
+| `enquiries` | The declaration's `licensing_route` |
+| `contact` | |
+| `society` | |
+| `work_count` | |
+| `attestation_types` | The types of its attestations, ascending, none repeated, joined by `;`, or empty |
+| `checked` | `true` or `false` |
+| `signed_sha256` | The hash of `signed.json` |
+| `page` | `/d/<id>` |
+
+### 4.3 The manifest
+
+A JSON object with exactly `format` (`"mar-manifest/1"`), `built_at` (instant),
+`log_size` and `log_root` (the log the build saw, section 5), `streams` (the number of
+rows in `declarations-all`), `not_clearance` (section 7) and `files`: a list, ordered by
+`path`, of `{"path", "sha256", "bytes", "rows"}` for each of the eight bulk files, where
+`rows` does not count a header.
+
+## 5. The log
+
+`/log/entries.jsonl` is the list of everything published, oldest first. It is only ever
+added to. It holds hashes, identifiers and times and no personal data, so it is never
+rewritten: when a page is removed from the register, its entry stays.
+
+Each line is the canonical form of one entry, followed by `\n`. An entry is a JSON
+object with exactly:
+
+| Member | |
+|---|---|
+| `seq` | The entry's position, counted from 0 |
+| `logged_at` | instant |
+| `action` | `"publish"` |
+| `declaration_id` | |
+| `stream` | |
+| `signed_sha256` | The hash of the declaration's `signed.json` |
+
+`logged_at` never goes backwards from one entry to the next. A declaration is published
+once: no two entries share a `declaration_id`. A later version of this document may add
+actions; a checker must skip an entry whose `action` it does not know, and still count
+it in the tree.
+
+The log's **root** at size *n* is the RFC 6962 Merkle tree hash (`SPEC.md` section 6,
+step 5) of its first *n* entries, each leaf being the entry's line without the `\n`.
+
+### 5.1 Checkpoints
+
+A checkpoint is the register's signed statement of the log's size and root at a time.
+`/log/checkpoint` is the latest; `/log/checkpoints/<size>.json` keeps each one made,
+`<size>` being the log's size in decimal. A checkpoint is a JSON object with exactly:
+
+| Member | |
+|---|---|
+| `format` | `"mar-checkpoint/1"` |
+| `checkpoint` | Exactly `origin` (`"musicairegister.org"`), `size`, `root` (hash), `at` (instant) and `signing_key` (the hash of the register key's raw 32-byte Ed25519 public key) |
+| `signature` | The register key's Ed25519 signature over `canonical(checkpoint)`, in base64 |
+| `register_key` | The register key's public key record, as `issuer_key` in `SPEC.md` section 9 |
+| `timestamps` | A list, as `SPEC.md` section 8, over the bytes `canonical({"checkpoint": <checkpoint>, "signature": <signature>})` |
+
+The register key signs checkpoints and nothing else. It is not an issuer key: a
+declaration signed with it is refused.
+
+Besides `opentimestamps`, a checkpoint's `timestamps` may hold
+`{"type": "rfc3161", "tsa": <text(1..200)>, "token": <base64>}`: an RFC 3161 time-stamp
+token whose message imprint is the SHA-256 of the same bytes.
+
+A checkpoint is made when the log has grown since the last one, at most every six hours.
+A checkpoint's `checkpoint` and `signature` never change once made; its `timestamps` may
+be completed later, in both files.
+A reader who keeps a checkpoint can later check that the log it is shown still begins
+with the same entries: the root at the kept size must be the kept root.
+
+## 6. Keys
+
+| Address | Content |
+|---|---|
+| `/keys/issuers/<fingerprint>.json` | The key record of an issuer whose declarations the register accepts |
+| `/keys/register/<fingerprint>.json` | The key record of a register key |
+
+A reader decides for itself which issuer keys it trusts (`SPEC.md` section 11). The
+register's list is what the register accepted, not an instruction to a reader.
+
+## 7. The fixed text
+
+`not_clearance` is always exactly:
+
+> Finding nothing here for a work is not clearance to use it. A blanket statement covers works that are not listed, and a rights holder may have declared nothing.
+
+## 8. How the files are served
+
+Every address answers over `https` with no account, no key and no terms to accept. JSON,
+CSV, Parquet and the log answer with `Access-Control-Allow-Origin: *`, so a page or a
+tool anywhere may fetch them. A JSON file is `application/json`; a CSV file `text/csv;
+charset=utf-8`; a Parquet file `application/vnd.apache.parquet`; the log
+`application/x-ndjson`; an `.ots` file `application/octet-stream`.
+
+## 9. Removing a declaration's files
+
+The register removes a declaration's page and files when it must (a successful objection
+or an impersonation complaint). Its log entry stays, and so does every checkpoint. A
+removed declaration is treated from then on as if it had not been published when the
+stream's current declaration is worked out.

@@ -5,7 +5,7 @@ works may be used for AI training and data mining, an issuer signs what they sai
 timestamp shows when the signed file existed. Anyone can check a file with the tools
 here, without asking the issuer or anyone else.
 
-The Music AI Register (musicairegister.org) is one place MARD files are kept. The format
+The [Music AI Register](https://musicairegister.org) is one place MARD files are kept. The format
 does not depend on it: anyone may issue, host and check MARD files.
 
 ## What a declaration is, and is not
@@ -49,6 +49,7 @@ Digital Single Market Directive.
 | File | For |
 |---|---|
 | `SPEC.md` | The specification. Everything a second implementation needs |
+| `REGISTER.md` | The Music AI Register's files: their addresses, the log and its checkpoints |
 | `schema.json` | JSON Schema for a bundle and a proof |
 | `check.html` | Checks a file in your browser, with nothing installed |
 | `verify.py` | Checks a file from the command line (with `report.py`, what it prints, and `ots.py`, which reads a timestamp proof) |
@@ -107,11 +108,11 @@ tree). So the holder of a bundle can show that one work is listed, or that a wor
 not, without showing any other work's contents:
 
 ```bash
-python prove.py examples/reserved.json iswc:T0345246801 --out proof.json
+python prove.py examples/reserved.json iswc:T0345246801 --out proof.mard.json
 ```
 
 ```bash
-python verify.py proof.json --trusted-keys examples/test-keys
+python verify.py proof.mard.json --trusted-keys examples/test-keys
 ```
 
 A proof that a work is not listed shows only the sort keys and hashes of its two
@@ -125,7 +126,7 @@ python sign.py keygen --holder "Example Songs Ltd" --out my-key
 ```
 
 ```bash
-python sign.py sign examples/sign-input.json --key my-key/issuer-key.pem --key-record my-key/<fingerprint>.json --out declaration.json
+python sign.py sign examples/sign-input.json --key my-key/issuer-key.pem --key-record my-key/<fingerprint>.json --out declaration.mard.json
 ```
 
 `sign.py` then says how to timestamp the signed file with any OpenTimestamps tool and
@@ -133,6 +134,10 @@ attach the proof. Keep `issuer-key.pem` private. A reader will accept your decla
 once your key record (the `.json` file `keygen` wrote) is on their list of trusted keys.
 If a list of writers was given, `sign.py` writes it with its salts to a separate file
 that must stay private: showing it later proves what the list was.
+
+A bundle or a proof is best saved under a name ending `.mard.json`; `sign.py` names the
+signed file `<declaration id>.mard-signed.json`. A checker does not look at names
+(`SPEC.md` section 13).
 
 ## Who issues
 

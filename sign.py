@@ -3,8 +3,8 @@
 """A small reference signer for MARD 0.2, so anyone can issue with their own key.
 
     python sign.py keygen --holder NAME --out DIR [--valid-from YYYY-MM-DD]
-    python sign.py sign INPUT.json --key issuer-key.pem --key-record FP.json --out BUNDLE.json
-    python sign.py attach BUNDLE.json PROOF.ots --out BUNDLE.json
+    python sign.py sign INPUT.json --key issuer-key.pem --key-record FP.json --out BUNDLE.mard.json
+    python sign.py attach BUNDLE.mard.json PROOF.ots --out BUNDLE.mard.json
 
 ``keygen`` makes an Ed25519 key. ``sign`` turns a plain description of the
 declaration (see examples/sign-input.json) into a signed bundle, plus the signed
@@ -197,7 +197,7 @@ def sign_command(args: argparse.Namespace) -> int:
     document = mard.bundle(declaration, signature, record, records, [])
     mard.verify_bundle(document)
     out = Path(args.out)
-    name = f"{declaration['declaration_id']}.mard.json"
+    name = f"{declaration['declaration_id']}.mard-signed.json"
     signed_path = out.with_name(name)
     signed_path.write_bytes(mard.signed_file_bytes(declaration, signature))
     out.write_bytes(mard.file_bytes(document))

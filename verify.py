@@ -165,7 +165,7 @@ def retirement(
 
 def export(doc: dict[str, Any], d: dict[str, Any], folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    name = f"{d['declaration_id']}.mard.json"
+    name = f"{d['declaration_id']}.mard-signed.json"
     (folder / name).write_bytes(mard.signed_file_bytes(d, doc["signature"]))
     written = [name]
     proofs = [t for t in doc["timestamps"] if t["type"] == "opentimestamps"]
