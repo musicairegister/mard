@@ -1,5 +1,7 @@
 # MARD 0.2: specification
 
+Editor: James Nash, [TrackForge](https://trackforge.studio).
+
 MARD (Music AI Rights Declaration) is a file format in which a rights holder says how
 their musical works may be used for AI training and data mining. This document is the
 normative text. `README.md` is the introduction; `vectors/` holds test vectors every

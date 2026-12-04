@@ -59,6 +59,7 @@ Digital Single Market Directive.
 | `examples/` | Example files, signed with the test key in `examples/test-keys/` |
 | `vectors/` | Test vectors: values every implementation must reproduce, and files every checker must refuse |
 | `keys/` | The default list of trusted issuer keys |
+| `LICENSE`, `NOTICE` | The licence, and who made the format |
 
 ## Checking a file
 
@@ -156,3 +157,7 @@ do not read. `SPEC.md` section 12 lists what changed.
 
 Apache License 2.0: see `LICENSE`. It covers the specification, the schema, the examples
 and the tools.
+
+Copyright 2026 Adaptive Intelligence (trading as TrackForge). MARD was created by James
+Nash at TrackForge. `NOTICE` says so, and the licence asks that a copy or a derived work
+keeps it.
