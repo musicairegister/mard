@@ -1,4 +1,4 @@
-# ruff: noqa: T201
+# ruff: noqa: T201, RUF100
 """The report ``verify.py`` prints: its lines, and what a declaration says.
 
 Every line goes through ``out``, which writes anything a file supplied that is

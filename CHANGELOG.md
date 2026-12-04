@@ -18,6 +18,11 @@ Specification: <https://musicairegister.org/mard/0.2/>. Schema:
 - Named the specification's editor, and added `NOTICE` and a copyright line to the
   README. No change to the format.
 - Added this changelog and `CONTRIBUTING.md`.
+- The reference tools are a Python package, `mard` 0.2.0 on PyPI: `pip install mard`
+  gives the command `mard` with `mard verify`, `mard sign` and `mard prove`, and the
+  library as `import mard`. The package's version follows the format's. `verify.py`,
+  `sign.py` and `prove.py` still work from a copy of this repository, unchanged; the
+  helpers `ots.py` and `report.py` moved inside the package. No change to the format.
 
 ### 3 December 2026
 

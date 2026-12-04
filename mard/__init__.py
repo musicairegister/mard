@@ -1,7 +1,8 @@
 """MARD 0.2 (Music AI Rights Declaration): the format as plain functions.
 
-``SPEC.md`` beside this package is the normative text. Nothing in the package
-reads a file, a database or the network; its one dependency outside the
+``SPEC.md`` beside this package is the normative text. Apart from the
+command-line modules (``cli`` and ``cmd_*``), nothing in the package reads a
+file, a database or the network; its one dependency outside the
 standard library is ``cryptography``, for Ed25519.
 """
 

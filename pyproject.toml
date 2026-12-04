@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mard"
+version = "0.2.0"
+description = "MARD (Music AI Rights Declaration): verify, sign and prove declarations"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42"]
+authors = [{ name = "Music AI Register", email = "admin@musicairegister.org" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://musicairegister.org"
+Specification = "https://musicairegister.org/mard/0.2/"
+Source = "https://github.com/musicairegister/mard"
+Changelog = "https://github.com/musicairegister/mard/blob/main/CHANGELOG.md"
+
+[project.scripts]
+mard = "mard.cli:main"
+
+[tool.setuptools]
+packages = ["mard"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+mard = ["keys/*.json"]

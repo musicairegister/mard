@@ -44,6 +44,26 @@ The three uses are the DDEX allowed value set 12 `UseType` names, word for word:
 In the EU, a reserved use is a rights holder's reservation under Article 4(3) of the
 Digital Single Market Directive.
 
+## Install
+
+```
+pip install mard
+```
+
+This gives you the `mard` command (Python 3.11 or later; the one dependency is `cryptography`):
+
+```
+mard verify examples/reserved.json --trusted-keys examples/test-keys
+mard prove examples/reserved.json iswc:T0345246801 --out proof.mard.json
+mard sign keygen --holder "Example Songs Ltd" --out my-key
+```
+
+`verify` checks a file, `prove` cuts a proof about one work, and `sign` is the reference
+signer (`keygen`, `sign` and `attach`). Run `mard COMMAND --help` for the options.
+
+You do not have to install anything from a clone: `python verify.py`, `python prove.py`
+and `python sign.py` still work there with the same arguments.
+
 ## The files here
 
 | File | For |
@@ -52,10 +72,10 @@ Digital Single Market Directive.
 | `REGISTER.md` | The Music AI Register's files: their addresses, the log and its checkpoints |
 | `schema.json` | JSON Schema for a bundle and a proof |
 | `check.html` | Checks a file in your browser, with nothing installed |
-| `verify.py` | Checks a file from the command line (with `report.py`, what it prints, and `ots.py`, which reads a timestamp proof) |
+| `verify.py` | Checks a file from the command line (the same tool as `mard verify`) |
 | `sign.py` | A reference signer: issue declarations with your own key |
 | `prove.py` | Cuts a proof about one work out of a bundle |
-| `mard/` | The format as a small Python library, used by the three tools |
+| `mard/` | The format as a small Python library (also the installable `mard` package), used by the three tools |
 | `examples/` | Example files, signed with the test key in `examples/test-keys/` |
 | `vectors/` | Test vectors: values every implementation must reproduce, and files every checker must refuse |
 | `keys/` | The default list of trusted issuer keys |

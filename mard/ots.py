@@ -191,7 +191,7 @@ def _get(url: str) -> bytes:
             "the block explorer address must start with https "
             "(plain http only for this computer)"
         )
-    request = urllib.request.Request(url, headers={"User-Agent": "mard-verify"})  # noqa: S310
+    request = urllib.request.Request(url, headers={"User-Agent": "mard-verify"})  # noqa: S310, RUF100
     with urllib.request.build_opener(_NoOtherScheme).open(request, timeout=20) as reply:
         body: bytes = reply.read(1_000_000)
     return body
@@ -247,7 +247,7 @@ def confirm(att: BitcoinAttestation, explorer: str) -> tuple[str, str, int | Non
         root, when = fetch_block(explorer, att.height)
     except OtsError as exc:
         return "NOT CHECKED", f"Bitcoin block {att.height}: {exc}", None
-    except Exception as exc:  # noqa: BLE001 - no answer of any shape is our crash
+    except Exception as exc:  # noqa: BLE001, RUF100 - no answer of any shape is our crash
         why = f"the explorer's answer could not be read ({type(exc).__name__})"
         return "NOT CHECKED", f"Bitcoin block {att.height}: {why}", None
     if root != att.merkle_root:
