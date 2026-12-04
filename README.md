@@ -59,6 +59,8 @@ Digital Single Market Directive.
 | `examples/` | Example files, signed with the test key in `examples/test-keys/` |
 | `vectors/` | Test vectors: values every implementation must reproduce, and files every checker must refuse |
 | `keys/` | The default list of trusted issuer keys |
+| `CHANGELOG.md` | Every change, with its date |
+| `CONTRIBUTING.md` | How to propose a change |
 | `LICENSE`, `NOTICE` | The licence, and who made the format |
 
 ## Checking a file
