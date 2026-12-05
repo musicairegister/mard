@@ -1,3 +1,21 @@
+<p align="center">
+  <a href="https://musicairegister.org/mard/0.2/"><img src="https://raw.githubusercontent.com/musicairegister/mard/main/.github/banner.png" alt="MARD: Music AI Rights Declaration, version 0.2. An open, signed file format." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/mard/"><img src="https://img.shields.io/pypi/v/mard?label=pypi&color=111111" alt="mard on PyPI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-111111" alt="Python 3.11 or later">
+  <a href="https://github.com/musicairegister/mard/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-111111" alt="Licence: Apache 2.0"></a>
+  <a href="https://musicairegister.org/mard/0.2/"><img src="https://img.shields.io/badge/spec-0.2-111111" alt="Specification version 0.2"></a>
+</p>
+
+<p align="center">
+  <a href="https://musicairegister.org/mard/0.2/"><b>Specification</b></a> ·
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#checking-a-file"><b>Check a file</b></a> ·
+  <a href="https://musicairegister.org"><b>Music AI Register</b></a>
+</p>
+
 # MARD: Music AI Rights Declaration (version 0.2)
 
 MARD is a small open file format. In a MARD file a rights holder says how their musical
