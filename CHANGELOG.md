@@ -13,6 +13,12 @@ their date. How to propose a change: `CONTRIBUTING.md`.
 Specification: <https://musicairegister.org/mard/0.2/>. Schema:
 <https://musicairegister.org/mard/0.2/schema.json>.
 
+### 5 December 2026
+
+- `REGISTER.md` section 2 gains `/s/<stream>/`, a page for each stream with text the declarant
+  can copy to their own website. No change to the format, and no change to any existing
+  address or file.
+
 ### 4 December 2026
 
 - Named the specification's editor, and added `NOTICE` and a copyright line to the

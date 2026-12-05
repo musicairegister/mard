@@ -55,6 +55,7 @@ when the standing changes.
 
 | Address | Content |
 |---|---|
+| `/s/<stream>/` | A page for people: who declared, what the stream's current declaration says, and text the declarant can copy to their own website so that the W3C's TDM Reservation Protocol points at this address. The address stays the same when the stream's current declaration changes |
 | `/s/<stream>/latest.json` | The stream's current declaration |
 
 `latest.json` is a JSON object with exactly:
