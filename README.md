@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://musicairegister.org/mard/0.2/"><img src="https://raw.githubusercontent.com/musicairegister/mard/main/.github/banner.png" alt="MARD: Music AI Rights Declaration, version 0.2. An open, signed file format." width="100%"></a>
+  <a href="https://musicairegister.org/mard/"><img src="https://raw.githubusercontent.com/musicairegister/mard/main/.github/banner.png" alt="MARD: Music AI Rights Declaration, version 0.2. An open, signed file format." width="100%"></a>
 </p>
 
 <p align="center">
