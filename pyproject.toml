@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mard"
-version = "0.2.0"
+version = "0.2.1"
 description = "MARD (Music AI Rights Declaration): verify, sign and prove declarations"
 readme = "README.md"
 license = "Apache-2.0"

@@ -13,6 +13,12 @@ their date. How to propose a change: `CONTRIBUTING.md`.
 Specification: <https://musicairegister.org/mard/0.2/>. Schema:
 <https://musicairegister.org/mard/0.2/schema.json>.
 
+### 6 December 2026
+
+- `mard` 0.2.1 on PyPI adds `mard sign request`, which does what `sign.py request` does,
+  and `mard.submission` and `mard.check_submission` to the library. No change to the
+  format.
+
 ### 5 December 2026
 
 - `REGISTER.md` section 10: how an issuer whose key is listed asks the register to publish
