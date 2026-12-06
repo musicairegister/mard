@@ -4,11 +4,13 @@
     python sign.py keygen --holder NAME --out DIR [--valid-from YYYY-MM-DD]
     python sign.py sign INPUT.json --key issuer-key.pem --key-record FP.json --out BUNDLE.mard.json
     python sign.py attach BUNDLE.mard.json PROOF.ots --out BUNDLE.mard.json
+    python sign.py request BUNDLE.mard.json --key issuer-key.pem --out SUBMISSION.json
 
 ``keygen`` makes an Ed25519 key. ``sign`` turns a plain description of the
 declaration (see examples/sign-input.json) into a signed bundle, plus the signed
 declaration file to timestamp. ``attach`` puts an OpenTimestamps proof into the
-bundle. Writers named in the input are only committed to: they never enter the
+bundle. ``request`` asks the Music AI Register to publish a bundle: it signs a
+publish request with the same key and writes the submission to send. Writers named in the input are only committed to: they never enter the
 bundle, and their opening is written to a private file beside it.
 
 A declaration is dated evidence of a public, machine-readable reservation; it does
@@ -247,6 +249,18 @@ def attach(args: argparse.Namespace) -> int:
     return 0
 
 
+def request(args: argparse.Namespace) -> int:
+    document = mard.parse_json(Path(args.bundle).read_bytes())
+    made = mard.submission(document, load_signer(Path(args.key)))
+    write_new(Path(args.out), mard.file_bytes(made))
+    print(f"Wrote the submission {args.out}. To publish it, send it to the register:")
+    print(
+        f"curl --data-binary @{args.out} -H 'Content-Type: application/json'"
+        " https://musicairegister.org/submit"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     global COMMAND
     if prog:
@@ -266,8 +280,17 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     a.add_argument("bundle")
     a.add_argument("proof")
     a.add_argument("--out", required=True)
+    r = sub.add_parser("request", help="ask the register to publish a bundle")
+    r.add_argument("bundle")
+    r.add_argument("--key", required=True)
+    r.add_argument("--out", required=True)
     args = parser.parse_args(argv)
-    run = {"keygen": keygen, "sign": sign_command, "attach": attach}[args.command]
+    run = {
+        "keygen": keygen,
+        "sign": sign_command,
+        "attach": attach,
+        "request": request,
+    }[args.command]
     try:
         return run(args)
     except (mard.MardError, OSError, ValueError, TypeError, KeyError) as exc:

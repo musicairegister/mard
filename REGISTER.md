@@ -15,9 +15,9 @@ may have declared nothing.
 
 ## 1. What is published
 
-A declaration is published when its issuer asks for it. The register accepts a bundle
-only when it checks (`SPEC.md` sections 9 and 11) against the register's list of issuer
-keys. Publication is not part of the signed declaration: the log (section 5) records
+A declaration is published when its issuer asks for it (section 10). The register accepts
+a bundle only when it checks (`SPEC.md` sections 9 and 11) against the register's list of
+issuer keys. Publication is not part of the signed declaration: the log (section 5) records
 what was published and when.
 
 Declarations of one `stream` form a chain through `supersedes`. A stream's **current**
@@ -29,6 +29,13 @@ supersedes. A declaration's **standing** is one of:
 | `current` | The stream's current declaration, with `status` `active` |
 | `withdrawn` | The stream's current declaration, with `status` `withdrawn` |
 | `replaced` | A later published declaration of the stream supersedes it |
+
+A stream is kept by one issuer. The register does not accept a declaration whose stream
+holds a published declaration signed with a key it lists for another holder. It accepts a
+new declaration of a stream only when it was declared after the stream's current
+declaration, so that the new one becomes current. A `declaration_id` is published once:
+the same signed declaration sent again changes nothing, and another with that id is not
+accepted.
 
 Only a stream's current declaration, when `active`, appears in the identifier files
 (section 3) and the bulk files (section 4). Earlier declarations keep their own files
@@ -277,3 +284,38 @@ The register removes a declaration's page and files when it must (a successful o
 or an impersonation complaint). Its log entry stays, and so does every checkpoint. A
 removed declaration is treated from then on as if it had not been published when the
 stream's current declaration is worked out.
+
+## 10. Asking the register to publish
+
+An issuer whose key is on the register's list asks it to publish a declaration by sending
+a submission to `POST https://musicairegister.org/submit`, as the body of the request
+(`Content-Type: application/json`, at most 8 MiB). No account is needed. A valid bundle
+shows who signed a declaration, not that its issuer wants it published, so a submission
+also carries a publish request signed with the same key.
+
+| Member | Content |
+|---|---|
+| `format` | `"mar-submission/1"` |
+| `bundle` | The bundle (`SPEC.md` section 9) |
+| `request` | An object with exactly `signed_sha256`, the hash of the declaration's signed file, and `signature`, the base64 Ed25519 signature, by the declaration's signing key, over the bytes of the line `MARD publish request 1`, a line feed, and `signed_sha256` in ASCII |
+
+No canonical JSON object begins with that line, so a request's signature cannot be taken
+for a declaration's. `python sign.py request` in this repository makes a submission from
+a bundle and the issuer's private key.
+
+The register publishes the declaration when the submission checks, the bundle is accepted
+and the rules for its stream in section 1 are met. It answers with a JSON object:
+
+| Status | Meaning |
+|---|---|
+| 201 | Published: `status` is `"published"`, with `declaration_id`, `stream` and `page`, the address of the declaration's page |
+| 200 | Already published: the same signed declaration was published before. The same members, with `status` `"already published"` |
+| 409 | Not published, because it conflicts with what the register holds. `error` says why |
+| 413 | The submission is larger than 8 MiB |
+| 422 | Not published, because the submission does not check or its key is not on the register's list. `error` says why |
+| 429 | Too many submissions under this key for now. `Retry-After` gives the seconds to wait |
+| 503 | The register cannot publish just now. Send it again later |
+
+Sending the same submission again is always safe. The declaration's own files and its
+stream's files are written when it is published; the identifier and bulk files follow
+when the register next rebuilds them.

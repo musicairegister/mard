@@ -15,6 +15,16 @@ Specification: <https://musicairegister.org/mard/0.2/>. Schema:
 
 ### 5 December 2026
 
+- `REGISTER.md` section 10: how an issuer whose key is listed asks the register to publish
+  a declaration, by sending it to `POST https://musicairegister.org/submit` with a publish
+  request signed by the same key (`mar-submission/1`). Section 1 now states the rules for
+  a stream: it is kept by one issuer, a new declaration must be declared after the current
+  one, and a `declaration_id` is published once. `sign.py request` makes a submission. No
+  change to what counts as a valid MARD file.
+- Section 4.4: a `society_acknowledgement` may rest on the society's own record of the works
+  naming the declarant, as well as on a file the society sent, and its `details` may carry
+  `records_sha256` when there is no single file. Clearer wording; no change to what counts
+  as a valid MARD file.
 - `REGISTER.md` section 2 gains `/s/<stream>/`, a page for each stream with text the declarant
   can copy to their own website. No change to the format, and no change to any existing
   address or file.

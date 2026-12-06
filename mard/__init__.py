@@ -60,6 +60,13 @@ from .declaration import (
     validate_work,
 )
 from .proof import PROOF_FORMAT, prove, verify_proof
+from .request import (
+    REQUEST_LINE,
+    SUBMISSION_FORMAT,
+    check_submission,
+    request_message,
+    submission,
+)
 from .tree import (
     audit_path,
     commitment,
@@ -89,7 +96,9 @@ __all__ = [
     "MAX_TITLE",
     "OTS_HEADER",
     "PROOF_FORMAT",
+    "REQUEST_LINE",
     "ROLES",
+    "SUBMISSION_FORMAT",
     "USE_TYPES",
     "USE_VALUES",
     "MardError",
@@ -102,6 +111,7 @@ __all__ = [
     "canonical",
     "check_key_record",
     "check_signed",
+    "check_submission",
     "check_timestamps",
     "check_work_in",
     "clean_text",
@@ -127,11 +137,13 @@ __all__ = [
     "parse_json",
     "prove",
     "record_leaf",
+    "request_message",
     "root_from_path",
     "sha256_hex",
     "sign",
     "signed_file_bytes",
     "sort_key_of",
+    "submission",
     "validate_declaration",
     "validate_record",
     "validate_work",

@@ -140,7 +140,7 @@ carry `details`. It proves only what it names. `value` is the one-line summary.
 |---|---|---|---|
 | `email_domain` | a domain name | the declarant confirmed from an email address at this domain | none |
 | `domain_matches_public_record` | a domain name | that domain is the website a public record lists for an identifier in `declarant.identifiers` | `record` (the public record's name), `identifier` (the identifier matched), `listed_since` (date) |
-| `society_acknowledgement` | the society's name or code | the issuer itself fetched that society's acknowledgement of works from this declarant | `society` (name or code), `works_acknowledged` (whole number), `received_by` (how the issuer received the file), `acknowledged_on` (date), `file_sha256` (hash of the file received) |
+| `society_acknowledgement` | the society's name or code | the issuer itself fetched that society's acknowledgement of works from this declarant: either a file the society sent in answer to the declarant's registrations, or the society's own record of the works naming the declarant | `society` (name or code), `works_acknowledged` (whole number), `received_by` (how the issuer received the file or read the records), `acknowledged_on` (date), `file_sha256` (hash of the file received), `records_sha256` (when there is no single file: the SHA-256 of the society records read, each record's SHA-256 in lowercase hex, sorted and joined by line feeds) |
 | `registration_rating` | the hash of a rating statement | an independent rating of the catalogue's registrations exists | `rated_on` (date), `rated_by` (who issued the rating) |
 
 `details`, when present, is a flat object of 1 to 16 members. Each name is 1 to 32 of

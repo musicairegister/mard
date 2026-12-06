@@ -77,7 +77,7 @@ mard sign keygen --holder "Example Songs Ltd" --out my-key
 ```
 
 `verify` checks a file, `prove` cuts a proof about one work, and `sign` is the reference
-signer (`keygen`, `sign` and `attach`). Run `mard COMMAND --help` for the options.
+signer (`keygen`, `sign`, `attach` and `request`). Run `mard COMMAND --help` for the options.
 
 You do not have to install anything from a clone: `python verify.py`, `python prove.py`
 and `python sign.py` still work there with the same arguments.
@@ -175,6 +175,20 @@ attach the proof. Keep `issuer-key.pem` private. A reader will accept your decla
 once your key record (the `.json` file `keygen` wrote) is on their list of trusted keys.
 If a list of writers was given, `sign.py` writes it with its salts to a separate file
 that must stay private: showing it later proves what the list was.
+
+To publish on the Music AI Register once your key is on its list, make a submission and
+send it:
+
+```bash
+python sign.py request declaration.mard.json --key my-key/issuer-key.pem --out submission.json
+```
+
+```bash
+curl --data-binary @submission.json -H 'Content-Type: application/json' https://musicairegister.org/submit
+```
+
+The register answers whether it published the declaration, and why not if it did not
+(`REGISTER.md` section 10).
 
 A bundle or a proof is best saved under a name ending `.mard.json`; `sign.py` names the
 signed file `<declaration id>.mard-signed.json`. A checker does not look at names
