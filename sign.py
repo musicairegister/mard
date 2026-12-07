@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A small reference signer for MARD 0.2.
+"""A small reference signer for MARD 0.3.
 
     python sign.py keygen|sign|attach ...
 

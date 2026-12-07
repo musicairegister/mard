@@ -1,14 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://musicairegister.org/mard/0.2/schema.json",
-  "title": "MARD 0.2 bundle or proof",
-  "description": "The shape of a MARD 0.2 (Music AI Rights Declaration) bundle or single-work proof, following SPEC.md sections 3 to 10. A schema cannot express what the checker (verify.py) enforces: ISWC check digits, Unicode NFC and lone surrogates, repeated member names, the spelling of numbers (a checker refuses 1.0 and 1e0), the ordering and uniqueness of works by sort key, that a sort key is its work's ISWC, the Merkle root and audit paths, the Ed25519 signature, fingerprints matching keys, that each timestamp proof is for the signed file, real calendar dates and instants, ascending territories, and the cross-rules of SPEC 4.5 and 5 (an active declaration must declare something; a withdrawn one supersedes another and declares nothing; catalog_default must reserve a use; a work must not repeat the declaration's licensing_route; a work with nothing reserved needs a catalog_default). A file that passes this schema is not thereby a MARD file: run verify.py. A declaration is dated evidence of a public, machine-readable reservation; it does not stop anyone training a model.",
+  "$id": "https://musicairegister.org/mard/0.3/schema.json",
+  "title": "MARD 0.2 or 0.3 bundle or proof",
+  "description": "The shape of a MARD 0.2 or 0.3 (Music AI Rights Declaration) bundle or single-work proof, following SPEC.md sections 3 to 10. A schema cannot express what the checker (verify.py) enforces: ISWC check digits, Unicode NFC and lone surrogates, repeated member names, the spelling of numbers (a checker refuses 1.0 and 1e0), the ordering and uniqueness of works by sort key, that a sort key is its work's ISWC, the Merkle root and audit paths, the Ed25519 signature and (in 0.3) the ML-DSA-87 signature, that a 0.3 declaration is signed under a composite key record and a 0.2 one under an Ed25519 record, fingerprints matching keys, that each timestamp proof is for the signed file, real calendar dates and instants, ascending territories, and the cross-rules of SPEC 4.5 and 5 (an active declaration must declare something; a withdrawn one supersedes another and declares nothing; catalog_default must reserve a use; a work must not repeat the declaration's licensing_route; a work with nothing reserved needs a catalog_default). A file that passes this schema is not thereby a MARD file: run verify.py. A declaration is dated evidence of a public, machine-readable reservation; it does not stop anyone training a model.",
   "oneOf": [
     {
       "$ref": "#/$defs/bundle"
     },
     {
+      "$ref": "#/$defs/bundle_0_3"
+    },
+    {
       "$ref": "#/$defs/proof_file"
+    },
+    {
+      "$ref": "#/$defs/proof_file_0_3"
     }
   ],
   "$defs": {
@@ -270,7 +276,10 @@
       "type": "object",
       "properties": {
         "format": {
-          "const": "mard/0.2"
+          "enum": [
+            "mard/0.2",
+            "mard/0.3"
+          ]
         },
         "declaration_id": {
           "$ref": "#/$defs/uuid"
@@ -400,44 +409,14 @@
       "additionalProperties": false
     },
     "issuer_key": {
-      "type": "object",
-      "properties": {
-        "algorithm": {
-          "const": "ed25519"
+      "oneOf": [
+        {
+          "$ref": "#/$defs/issuer_key_ed25519"
         },
-        "public_key": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/base64"
-            },
-            {
-              "minLength": 44,
-              "maxLength": 44
-            }
-          ],
-          "description": "Base64 of the raw 32-byte public key."
-        },
-        "fingerprint": {
-          "$ref": "#/$defs/hash"
-        },
-        "holder": {
-          "$ref": "#/$defs/name"
-        },
-        "valid_from": {
-          "$ref": "#/$defs/date"
+        {
+          "$ref": "#/$defs/issuer_key_composite"
         }
-      },
-      "required": [
-        "algorithm",
-        "public_key",
-        "fingerprint",
-        "holder",
-        "valid_from"
-      ],
-      "description": "An issuer may add members of its own; a checker ignores them.",
-      "additionalProperties": {
-        "$ref": "#/$defs/any"
-      }
+      ]
     },
     "work": {
       "type": "object",
@@ -682,7 +661,18 @@
           "const": "mard-bundle/0.2"
         },
         "declaration": {
-          "$ref": "#/$defs/declaration"
+          "allOf": [
+            {
+              "$ref": "#/$defs/declaration"
+            },
+            {
+              "properties": {
+                "format": {
+                  "const": "mard/0.2"
+                }
+              }
+            }
+          ]
         },
         "signature": {
           "allOf": [
@@ -696,7 +686,7 @@
           ]
         },
         "issuer_key": {
-          "$ref": "#/$defs/issuer_key"
+          "$ref": "#/$defs/issuer_key_ed25519"
         },
         "timestamps": {
           "$ref": "#/$defs/timestamps"
@@ -725,7 +715,18 @@
           "const": "mard-proof/0.2"
         },
         "declaration": {
-          "$ref": "#/$defs/declaration"
+          "allOf": [
+            {
+              "$ref": "#/$defs/declaration"
+            },
+            {
+              "properties": {
+                "format": {
+                  "const": "mard/0.2"
+                }
+              }
+            }
+          ]
         },
         "signature": {
           "allOf": [
@@ -739,7 +740,7 @@
           ]
         },
         "issuer_key": {
-          "$ref": "#/$defs/issuer_key"
+          "$ref": "#/$defs/issuer_key_ed25519"
         },
         "timestamps": {
           "$ref": "#/$defs/timestamps"
@@ -789,6 +790,229 @@
           }
         }
       ]
+    },
+    "issuer_key_ed25519": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "ed25519"
+        },
+        "public_key": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 44,
+              "maxLength": 44
+            }
+          ],
+          "description": "Base64 of the raw 32-byte public key."
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/hash"
+        },
+        "holder": {
+          "$ref": "#/$defs/name"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "algorithm",
+        "public_key",
+        "fingerprint",
+        "holder",
+        "valid_from"
+      ],
+      "description": "An issuer may add members of its own; a checker ignores them.",
+      "additionalProperties": {
+        "$ref": "#/$defs/any"
+      }
+    },
+    "issuer_key_composite": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "ed25519+ml-dsa-87"
+        },
+        "public_key": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 44,
+              "maxLength": 44
+            }
+          ],
+          "description": "Base64 of the raw 32-byte Ed25519 public key."
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/hash",
+          "description": "SHA-256 of the Ed25519 raw bytes followed by the ML-DSA-87 raw bytes."
+        },
+        "holder": {
+          "$ref": "#/$defs/name"
+        },
+        "valid_from": {
+          "$ref": "#/$defs/date"
+        },
+        "pq_public_key": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 3456,
+              "maxLength": 3456
+            }
+          ],
+          "description": "Base64 of the raw 2,592-byte ML-DSA-87 public key."
+        }
+      },
+      "required": [
+        "algorithm",
+        "public_key",
+        "pq_public_key",
+        "fingerprint",
+        "holder",
+        "valid_from"
+      ],
+      "description": "An issuer may add members of its own; a checker ignores them.",
+      "additionalProperties": {
+        "$ref": "#/$defs/any"
+      }
+    },
+    "bundle_0_3": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mard-bundle/0.3"
+        },
+        "declaration": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declaration"
+            },
+            {
+              "properties": {
+                "format": {
+                  "const": "mard/0.3"
+                }
+              }
+            }
+          ]
+        },
+        "signature": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 88,
+              "maxLength": 88
+            }
+          ]
+        },
+        "pq_signature": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 6172,
+              "maxLength": 6172
+            }
+          ]
+        },
+        "issuer_key": {
+          "$ref": "#/$defs/issuer_key_composite"
+        },
+        "timestamps": {
+          "$ref": "#/$defs/timestamps"
+        },
+        "works": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "declaration",
+        "signature",
+        "pq_signature",
+        "issuer_key",
+        "timestamps",
+        "works"
+      ],
+      "additionalProperties": false
+    },
+    "proof_file_0_3": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "mard-proof/0.3"
+        },
+        "declaration": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/declaration"
+            },
+            {
+              "properties": {
+                "format": {
+                  "const": "mard/0.3"
+                }
+              }
+            }
+          ]
+        },
+        "signature": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 88,
+              "maxLength": 88
+            }
+          ]
+        },
+        "pq_signature": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/base64"
+            },
+            {
+              "minLength": 6172,
+              "maxLength": 6172
+            }
+          ]
+        },
+        "issuer_key": {
+          "$ref": "#/$defs/issuer_key_composite"
+        },
+        "timestamps": {
+          "$ref": "#/$defs/timestamps"
+        },
+        "proof": {
+          "$ref": "#/$defs/single_proof"
+        }
+      },
+      "required": [
+        "format",
+        "declaration",
+        "signature",
+        "pq_signature",
+        "issuer_key",
+        "timestamps",
+        "proof"
+      ],
+      "additionalProperties": false
     }
   }
 }

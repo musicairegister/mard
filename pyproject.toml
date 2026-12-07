@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mard"
-version = "0.2.1"
-description = "MARD (Music AI Rights Declaration): verify, sign and prove declarations"
+version = "0.3.0"
+description = "MARD (Music AI Rights Declaration): verify, sign and prove declarations, with post-quantum signatures"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
-dependencies = ["cryptography>=42"]
+dependencies = ["cryptography>=48"]
 authors = [{ name = "Music AI Register", email = "admin@musicairegister.org" }]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -27,7 +27,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://musicairegister.org"
-Specification = "https://musicairegister.org/mard/0.2/"
+Specification = "https://musicairegister.org/mard/0.3/"
 Source = "https://github.com/musicairegister/mard"
 Changelog = "https://github.com/musicairegister/mard/blob/main/CHANGELOG.md"
 

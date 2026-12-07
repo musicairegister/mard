@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut a proof about one work from a MARD 0.2 bundle.
+"""Cut a proof about one work from a MARD 0.3 bundle.
 
     python prove.py BUNDLE.json SORT_KEY [--out FILE]
 

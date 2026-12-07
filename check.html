@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>MARD 0.2 checker</title>
+<title>MARD checker</title>
 <style>
 :root {
   --bg: #ffffff; --fg: #1a1a1a; --muted: #4d4d4d; --line: #b9b9b9; --panel: #f4f4f2;
@@ -71,7 +71,7 @@ th { background: var(--panel); }
 </head>
 <body>
 <main>
-<h1>MARD 0.2 checker</h1>
+<h1>MARD checker (0.2 and 0.3)</h1>
 
 <section class="panel" aria-labelledby="about-h">
 <h2 id="about-h" style="margin-top:0">Read this first</h2>
@@ -84,7 +84,7 @@ th { background: var(--panel); }
 
 <section aria-labelledby="in-h">
 <h2 id="in-h">1. Choose a file</h2>
-<p>A bundle (<code>mard-bundle/0.2</code>) or a proof for one work (<code>mard-proof/0.2</code>), as a <code>.json</code> file.</p>
+<p>A bundle (<code>mard-bundle/0.2</code> or <code>mard-bundle/0.3</code>) or a proof for one work (<code>mard-proof/0.2</code> or <code>mard-proof/0.3</code>), as a <code>.json</code> file. A 0.3 file carries two signatures, Ed25519 and a post-quantum ML-DSA-87 signature, and passes only when both check. This page checks the post-quantum signature only in a browser that offers it; otherwise it says so, and <code>verify.py</code> checks it.</p>
 <div id="drop" tabindex="0" role="button" aria-describedby="drop-help">Drop a .json file here, or press Enter to choose one
 <span id="drop-help" class="mono" style="display:block;font-size:0.8rem">One file at a time</span></div>
 <label for="file">Or choose a file</label><br>
@@ -127,7 +127,7 @@ th { background: var(--panel); }
 </section>
 </main>
 
-<script type="application/json" id="default-keys">{"algorithm":"ed25519","endorsed_by":"c38f1426c09a22fd633fa9dc1cb09f10fb1170f7559f233c519488cc73610abc","endorsement":"yacmDRd+8oZy6Da8BKF6UCEGzbRlbD/Y57Ft6hD/tQa2FxUWla4vfRlNbjL6iyNZ0zpeIQuuWKafusALuy1WAw==","fingerprint":"674606f780cc5581fef47e3f1eaa7de5abd37c5efa90cc9f1ff5e3531768596d","format":"trackforge-ai-rights-key/1","holder":"TrackForge AI rights key","public_key":"awrqzhQZZ1do5aQG7GrAs5YxGZNkx0B9CBIdzvq4H/U=","valid_from":"2026-11-26"}
+<script type="application/json" id="default-keys">[{"algorithm":"ed25519","endorsed_by":"c38f1426c09a22fd633fa9dc1cb09f10fb1170f7559f233c519488cc73610abc","endorsement":"yacmDRd+8oZy6Da8BKF6UCEGzbRlbD/Y57Ft6hD/tQa2FxUWla4vfRlNbjL6iyNZ0zpeIQuuWKafusALuy1WAw==","fingerprint":"674606f780cc5581fef47e3f1eaa7de5abd37c5efa90cc9f1ff5e3531768596d","format":"trackforge-ai-rights-key/1","holder":"TrackForge AI rights key","public_key":"awrqzhQZZ1do5aQG7GrAs5YxGZNkx0B9CBIdzvq4H/U=","valid_from":"2026-11-26"},{"algorithm":"ed25519+ml-dsa-87","endorsed_by":"c38f1426c09a22fd633fa9dc1cb09f10fb1170f7559f233c519488cc73610abc","endorsement":"dMiRu7SkrnsvM++Ba4JKXf14WYr4Vc27gTeQV2tVL6wG7/t898tvPVT77Y+drLo3D+yAHFzITB+s3gIPBiyAAg==","fingerprint":"83bd7d73217b5fbd877769debf2222020bf5e912c9937ac02367536fad59e3a4","format":"trackforge-ai-rights-key/2","holder":"TrackForge AI rights key","pq_public_key":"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","public_key":"awrqzhQZZ1do5aQG7GrAs5YxGZNkx0B9CBIdzvq4H/U=","valid_from":"2026-12-06"}]
 </script>
 
 <script>
@@ -144,7 +144,11 @@ th { background: var(--panel); }
   const ROLES = ["publisher", "writer", "administrator", "agent_for_members"];
   const ATTESTATION_TYPES = ["email_domain", "domain_matches_public_record", "society_acknowledgement", "registration_rating"];
   const SIGNED_KEYS = ["declaration", "signature", "issuer_key", "timestamps"];
+  const SIGNED_KEYS_03 = ["declaration", "signature", "pq_signature", "issuer_key", "timestamps"];
   const KEY_RECORD = ["algorithm", "public_key", "fingerprint", "holder", "valid_from"];
+  // The post-quantum parameter set, in one place (SPEC.md section 7).
+  const PQ = { algorithm: "ed25519+ml-dsa-87", webcrypto: "ML-DSA-87", name: "ML-DSA-87", keyLength: 2592, signatureLength: 4627 };
+  const PQ_CONTEXT = Uint8Array.from("MARD declaration", (c) => c.charCodeAt(0));
   const OTS_HEADER = Uint8Array.from([0x00, ...Array.from("OpenTimestamps", (c) => c.charCodeAt(0)), 0x00, 0x00,
     ...Array.from("Proof", (c) => c.charCodeAt(0)), 0x00, 0xbf, 0x89, 0xe2, 0xe8, 0x84, 0xe8, 0x92, 0x94, 0x01, 0x08]);
   const EMPTY_ROOT = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
@@ -512,7 +516,7 @@ th { background: var(--panel); }
   function validateDeclaration(value) {
     const d = exact(value, ["format", "declaration_id", "stream", "supersedes", "status", "declared_at", "declarant",
       "issuer", "authority", "catalog_default", "licensing_route", "works_commitment", "attestations"], "the declaration");
-    need(d.format === "mard/0.2", "format");
+    need(d.format === "mard/0.2" || d.format === "mard/0.3", "format");
     need(isUuid(d.declaration_id), "declaration_id");
     need(isStream(d.stream), "stream");
     need(d.supersedes === null || isUuid(d.supersedes), "supersedes");
@@ -570,8 +574,11 @@ th { background: var(--panel); }
     if (!isObj(record) || !KEY_RECORD.every((k) => k in record)) {
       throw new MardError("A key record needs the members " + KEY_RECORD.slice().sort().join(", ") + ".");
     }
-    if (record.algorithm !== "ed25519") throw new MardError("A key record's algorithm must be ed25519.");
+    if (record.algorithm !== "ed25519" && record.algorithm !== PQ.algorithm) {
+      throw new MardError("A key record's algorithm must be ed25519 or " + PQ.algorithm + ".");
+    }
     const raw = b64decode(record.public_key, "A key record's public_key", 32);
+    if (record.algorithm === PQ.algorithm) b64decode(record.pq_public_key, "A key record's pq_public_key", PQ.keyLength);
     if (!isText(record.holder, 200, 1) || !isDate(record.valid_from)) {
       throw new MardError("A key record's holder or valid_from does not follow the format.");
     }
@@ -579,7 +586,8 @@ th { background: var(--panel); }
   }
   async function checkKeyFingerprint(record) {
     const raw = checkKeyRecord(record);
-    if (record.fingerprint !== hex(await sha256(raw))) throw new MardError("A key record's fingerprint is not its key's.");
+    const named = record.algorithm === PQ.algorithm ? concat(raw, b64decode(record.pq_public_key, "pq_public_key", PQ.keyLength)) : raw;
+    if (record.fingerprint !== hex(await sha256(named))) throw new MardError("A key record's fingerprint is not its key's.");
     return raw;
   }
 
@@ -645,18 +653,44 @@ th { background: var(--panel); }
     }
   }
 
+  // The post-quantum signature, through WebCrypto where the browser has the algorithm.
+  // null means this browser cannot check it (not a failure); false means it does not check.
+  async function pqVerify(rawKey, signature, message) {
+    const subtle = globalThis.crypto && globalThis.crypto.subtle;
+    if (!subtle) return null;
+    let key;
+    try {
+      key = await subtle.importKey("raw-public", rawKey, { name: PQ.webcrypto }, false, ["verify"]);
+    } catch (e) {
+      return e && e.name === "DataError" ? false : null;
+    }
+    try {
+      return await subtle.verify({ name: PQ.webcrypto, context: PQ_CONTEXT }, key, signature, message);
+    } catch (e) {
+      return e && e.name === "NotSupportedError" ? null : false;
+    }
+  }
+
   // ---------- the structure of a bundle or proof file ----------
-  function structure(doc, kind) {
+  function structure(doc, kind, v3) {
     const extra = kind === "bundle" ? "works" : "proof";
-    exact(doc, ["format", ...SIGNED_KEYS, extra], kind === "bundle" ? "the bundle" : "the proof file");
+    exact(doc, ["format", ...(v3 ? SIGNED_KEYS_03 : SIGNED_KEYS), extra], kind === "bundle" ? "the bundle" : "the proof file");
     const d = validateDeclaration(doc.declaration);
+    need((d.format === "mard/0.3") === v3, "the declaration's format against the file's version");
     const keyRaw = checkKeyRecord(doc.issuer_key);
+    if (v3 && doc.issuer_key.algorithm !== PQ.algorithm) {
+      throw new MardError("The file breaks a rule of the format: a 0.3 declaration must be signed under a " + PQ.algorithm + " key record.");
+    }
+    if (!v3 && doc.issuer_key.algorithm !== "ed25519") {
+      throw new MardError("The file breaks a rule of the format: a 0.2 declaration must be signed under an ed25519 key record.");
+    }
     const sigRaw = b64decode(doc.signature, "The signature", 64);
+    const pqRaw = v3 ? b64decode(doc.pq_signature, "The post-quantum signature", PQ.signatureLength) : null;
     if (!Array.isArray(doc.timestamps)) throw new MardError("The file breaks a rule of the format: timestamps must be a list.");
     for (const t of doc.timestamps) {
       if (!isObj(t) || !isText(t.type, 50, 1)) throw new MardError("The file breaks a rule of the format: a timestamp needs a type.");
     }
-    const out = { d, keyRaw, sigRaw };
+    const out = { d, keyRaw, sigRaw, pqRaw };
     if (kind === "bundle") {
       if (!Array.isArray(doc.works)) throw new MardError("The file breaks a rule of the format: works must be a list.");
       doc.works.forEach((r) => { validateRecord(r); checkWorkIn(d, r.work); });
@@ -744,29 +778,31 @@ th { background: var(--panel); }
     }
     const fmt = isObj(doc) && typeof doc.format === "string" ? doc.format : "";
     if (/^trackforge-ai-rights-[a-z-]*\/0\.1$/.test(fmt)) {
-      add("FAIL", "This is a 0.1 draft file, and this checker reads MARD 0.2.");
+      add("FAIL", "This is a 0.1 draft file, and this checker reads MARD 0.2 and 0.3.");
       return finish({ kind: "draft-0.1" });
     }
-    const kind = fmt === "mard-bundle/0.2" ? "bundle" : fmt === "mard-proof/0.2" ? "proof" : null;
+    const v3 = fmt === "mard-bundle/0.3" || fmt === "mard-proof/0.3";
+    const kind = { "mard-bundle/0.2": "bundle", "mard-bundle/0.3": "bundle", "mard-proof/0.2": "proof", "mard-proof/0.3": "proof" }[fmt] || null;
     if (kind === null) {
-      add("FAIL", "This file is not a MARD 0.2 bundle (mard-bundle/0.2) or a proof for one work (mard-proof/0.2).");
+      add("FAIL", "This file is not a MARD 0.2 or 0.3 bundle (mard-bundle/0.2, mard-bundle/0.3) or a proof for one work (mard-proof/0.2, mard-proof/0.3).");
       return finish({});
     }
     let s;
-    try { s = structure(doc, kind); } catch (e) {
+    try { s = structure(doc, kind, v3); } catch (e) {
       add("FAIL", e instanceof MardError ? e.message : "The file does not follow the format.");
       return finish({ kind });
     }
-    const { d, keyRaw, sigRaw } = s;
+    const { d, keyRaw, sigRaw, pqRaw } = s;
     const shown = { kind, works: [], work_count: d.works_commitment.work_count };
-    add("PASS", "The file follows the format (MARD 0.2 " + (kind === "bundle" ? "bundle" : "proof for one work") + ").");
+    add("PASS", "The file follows the format (MARD " + (v3 ? "0.3" : "0.2") + " " + (kind === "bundle" ? "bundle" : "proof for one work") + ").");
     const guard = async (fn) => {
       try { return await fn(); } catch (e) { add("FAIL", e instanceof MardError ? e.message : "This check could not run: " + (e && e.message)); return null; }
     };
 
     // The signature
     await guard(async () => {
-      const keyOk = d.issuer.signing_key === hex(await sha256(keyRaw)) && doc.issuer_key.fingerprint === d.issuer.signing_key;
+      const named = v3 ? concat(keyRaw, b64decode(doc.issuer_key.pq_public_key, "pq_public_key", PQ.keyLength)) : keyRaw;
+      const keyOk = d.issuer.signing_key === hex(await sha256(named)) && doc.issuer_key.fingerprint === d.issuer.signing_key;
       if (!keyOk) {
         add("FAIL", "The key record in the file is not the key the declaration says signed it.");
         return;
@@ -775,10 +811,17 @@ th { background: var(--panel); }
       if (verdict === null) {
         add("NOT CHECKED", "This browser cannot check Ed25519 signatures, so the signature was not checked. Use a current Chrome, Firefox or Safari, or the command-line checker.");
       } else if (verdict) {
-        add("PASS", "The signature by key " + d.issuer.signing_key + " checks: it was made over exactly this declaration.");
-      } else add("FAIL", "The signature by key " + d.issuer.signing_key + " does not check: the declaration is not what was signed.");
+        add("PASS", "The " + (v3 ? "Ed25519 " : "") + "signature by key " + d.issuer.signing_key + " checks: it was made over exactly this declaration.");
+      } else add("FAIL", "The " + (v3 ? "Ed25519 " : "") + "signature by key " + d.issuer.signing_key + " does not check: the declaration is not what was signed.");
+      if (!v3) return;
+      const pqVerdict = await pqVerify(b64decode(doc.issuer_key.pq_public_key, "pq_public_key", PQ.keyLength), pqRaw, canonical(d));
+      if (pqVerdict === null) {
+        add("NOT CHECKED", "This browser cannot check " + PQ.name + " signatures, so the post-quantum signature was not checked. This is not a failure: use verify.py, which checks it, or a browser that offers " + PQ.name + " in WebCrypto.");
+      } else if (pqVerdict) {
+        add("PASS", "The " + PQ.name + " (post-quantum) signature by key " + d.issuer.signing_key + " checks: it was made over exactly this declaration.");
+      } else add("FAIL", "The " + PQ.name + " (post-quantum) signature by key " + d.issuer.signing_key + " does not check: the declaration is not what was signed.");
     });
-    const signedFile = canonical({ declaration: d, signature: doc.signature });
+    const signedFile = canonical(v3 ? { declaration: d, signature: doc.signature, pq_signature: doc.pq_signature } : { declaration: d, signature: doc.signature });
     shown.declaration_file = signedFile;
 
     // The works
@@ -812,7 +855,8 @@ th { background: var(--panel); }
     for (const t of trusted || []) {
       try {
         await checkKeyFingerprint(t);
-        if (t.fingerprint === fp && t.public_key === doc.issuer_key.public_key) { record = t; break; }
+        const same = ["algorithm", "public_key", "pq_public_key"].every((name) => t[name] === doc.issuer_key[name]);
+        if (t.fingerprint === fp && same) { record = t; break; }
       } catch (e) { /* skip bad record */ }
     }
     const day = d.declared_at.slice(0, 10);
@@ -827,6 +871,7 @@ th { background: var(--panel); }
     shown.issuer_key = doc.issuer_key;
     shown.trusted_holder = record.holder;
     add("PASS", "The issuer key is on your trusted list: " + record.holder + " (key " + fp + ").");
+    if (!v3) add("NOTE", "This file carries an Ed25519 signature only: it has no post-quantum (" + PQ.name + ") signature.");
     add("NOTE", "This page does not know whether the issuer has since retired this key. An issuer that retires a key publishes its fingerprint and a day.");
     if (d.issuer.name !== record.holder) {
       add("NOTE", "The declaration names its issuer as '" + d.issuer.name + "'; your trusted list holds this key as '" + record.holder + "'.");
@@ -892,7 +937,7 @@ th { background: var(--panel); }
 
   const MARD = {
     parse, canonical, checkWholeDocument, isSortKey, merkleRoot, auditPathRoot, checkFile, isIswc, isIsrc, isIpiName, isInstant, isContact,
-    isDate, sha256, hex, fromHex, ed25519Verify, checkKeyRecord, checkKeyFingerprint, filterWorks,
+    isDate, sha256, hex, fromHex, ed25519Verify, pqVerify, checkKeyRecord, checkKeyFingerprint, filterWorks,
     describeAttestation, usesText, routeText, USE_TYPES, USE_LABELS, MardError, b64encode, MAX_NESTING,
   };
   globalThis.MARD = MARD;
@@ -1096,7 +1141,7 @@ th { background: var(--panel); }
   }
 
   function wire() {
-    try { defaults = [parse($("default-keys").textContent)]; } catch (e) { defaults = []; }
+    try { const value = parse($("default-keys").textContent); defaults = Array.isArray(value) ? value : [value]; } catch (e) { defaults = []; }
     trusted = defaults.slice();
     renderKeys();
     if (!(globalThis.crypto && globalThis.crypto.subtle)) {

@@ -1,9 +1,9 @@
-"""MARD 0.2 (Music AI Rights Declaration): the format as plain functions.
+"""MARD 0.3 (Music AI Rights Declaration): the format as plain functions.
 
 ``SPEC.md`` beside this package is the normative text. Apart from the
 command-line modules (``cli`` and ``cmd_*``), nothing in the package reads a
 file, a database or the network; its one dependency outside the
-standard library is ``cryptography``, for Ed25519.
+standard library is ``cryptography``, for Ed25519 and ML-DSA-87.
 """
 
 from .bundle import (
@@ -12,6 +12,7 @@ from .bundle import (
     Signer,
     build_declaration,
     bundle,
+    check_any_key_record,
     check_key_record,
     check_signed,
     check_timestamps,
@@ -49,6 +50,7 @@ from .declaration import (
     EMPTY_ROOT,
     ENQUIRIES,
     FORMAT,
+    FORMAT_0_3,
     MAX_CONTACT,
     MAX_TITLE,
     ROLES,
@@ -58,6 +60,17 @@ from .declaration import (
     is_contact,
     validate_declaration,
     validate_work,
+)
+from .pq import (
+    BUNDLE_FORMAT_0_3,
+    COMPOSITE,
+    ML_DSA_CONTEXT,
+    PROOF_FORMAT_0_3,
+    MlDsaKeySigner,
+    MlDsaSigner,
+    composite_fingerprint,
+    composite_key_record,
+    sign_both,
 )
 from .proof import PROOF_FORMAT, prove, verify_proof
 from .request import (
@@ -85,23 +98,30 @@ from .tree import (
 __all__ = [
     "ATTESTATION_TYPES",
     "BUNDLE_FORMAT",
+    "BUNDLE_FORMAT_0_3",
     "CLOSED",
+    "COMPOSITE",
     "CONTACT_EMAIL",
     "CONTACT_HTTPS",
     "EMPTY_ROOT",
     "ENQUIRIES",
     "FORMAT",
+    "FORMAT_0_3",
     "MAX_CONTACT",
     "MAX_NESTING",
     "MAX_TITLE",
+    "ML_DSA_CONTEXT",
     "OTS_HEADER",
     "PROOF_FORMAT",
+    "PROOF_FORMAT_0_3",
     "REQUEST_LINE",
     "ROLES",
     "SUBMISSION_FORMAT",
     "USE_TYPES",
     "USE_VALUES",
     "MardError",
+    "MlDsaKeySigner",
+    "MlDsaSigner",
     "Signer",
     "audit_path",
     "b64decode",
@@ -109,6 +129,7 @@ __all__ = [
     "build_declaration",
     "bundle",
     "canonical",
+    "check_any_key_record",
     "check_key_record",
     "check_signed",
     "check_submission",
@@ -116,6 +137,8 @@ __all__ = [
     "check_work_in",
     "clean_text",
     "commitment",
+    "composite_fingerprint",
+    "composite_key_record",
     "file_bytes",
     "fingerprint",
     "instant",
@@ -141,6 +164,7 @@ __all__ = [
     "root_from_path",
     "sha256_hex",
     "sign",
+    "sign_both",
     "signed_file_bytes",
     "sort_key_of",
     "submission",

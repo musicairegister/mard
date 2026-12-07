@@ -17,8 +17,22 @@ may have declared nothing.
 
 A declaration is published when its issuer asks for it (section 10). The register accepts
 a bundle only when it checks (`SPEC.md` sections 9 and 11) against the register's list of
-issuer keys. Publication is not part of the signed declaration: the log (section 5) records
-what was published and when.
+issuer keys. A `mard-bundle/0.3` bundle is accepted only under a composite key record
+(`ed25519+ml-dsa-87`) on that list, and only when both of its signatures verify (`SPEC.md`
+section 7); the record in the bundle must be the register's own record of the key, including
+`pq_public_key`. A `mard-bundle/0.2` bundle is accepted under an Ed25519 key record as before.
+Publication is not part of the signed declaration: the log (section 5) records what was
+published and when.
+
+The register refuses a new declaration under an issuer key from the day the key is retired.
+A retirement is the key's retirement record, `keys/retired/<fingerprint>.json` beside the
+key record, in the form the rating key endorses (the one `rating_status_keygen.py --kind
+ai-rights --retire` writes; see `keys/README.md`); its `date` is the first day (UTC) the
+key is retired. A declaration is refused when that day is on or before the day the register
+logs it (the log's own clock, section 5). A retirement record that does not check is
+ignored, and the key stays as it is. Declarations published before the retirement stay
+published: a reader decides what a retired key's files are worth with their timestamps
+(`SPEC.md` section 11).
 
 Declarations of one `stream` form a chain through `supersedes`. A stream's **current**
 declaration is the published one that no other published declaration of the stream
@@ -52,8 +66,8 @@ proves only what it names.
 | Address | Content |
 |---|---|
 | `/d/<id>` | A page for people: what the declaration says, its standing, its evidence, and links to the files below |
-| `/d/<id>/declaration.json` | The bundle (`mard-bundle/0.2`) |
-| `/d/<id>/signed.json` | The signed declaration file, byte for byte. The timestamps and the log entry are over these bytes |
+| `/d/<id>/declaration.json` | The bundle (`mard-bundle/0.2`, or `mard-bundle/0.3` for a declaration signed with both signatures) |
+| `/d/<id>/signed.json` | The signed declaration file, byte for byte; a 0.3 file holds its `pq_signature` too. The timestamps and the log entry are over these bytes |
 | `/d/<id>/signed.json.ots` | The OpenTimestamps proof for `signed.json`, as a file, when the bundle carries one |
 
 `signed.json` never changes. `declaration.json` changes only in its `timestamps`, and
@@ -107,7 +121,7 @@ Each entry of `declarations` is exactly:
 | `declaration_id` | |
 | `checked` | `true` or `false` (section 1) |
 | `page` | `"/d/<id>"` |
-| `proof` | An inclusion proof (`mard-proof/0.2`, `SPEC.md` section 10) for the work |
+| `proof` | An inclusion proof (`mard-proof/0.2`, or `mard-proof/0.3` for a 0.3 declaration; `SPEC.md` section 10) for the work |
 
 The proof carries the signed declaration, its signature, the issuer's key record and the
 timestamps, so the entry checks with nothing else. The file changes only when a declaration
@@ -235,11 +249,18 @@ A checkpoint is the register's signed statement of the log's size and root at a 
 
 | Member | |
 |---|---|
-| `format` | `"mar-checkpoint/1"` |
-| `checkpoint` | Exactly `origin` (`"musicairegister.org"`), `size`, `root` (hash), `at` (instant) and `signing_key` (the hash of the register key's raw 32-byte Ed25519 public key) |
+| `format` | `"mar-checkpoint/1"` or `"mar-checkpoint/2"` |
+| `checkpoint` | Exactly `origin` (`"musicairegister.org"`), `size`, `root` (hash), `at` (instant) and `signing_key` (in `/1` the hash of the register key's raw 32-byte Ed25519 public key; in `/2` the composite fingerprint of the register key's record) |
 | `signature` | The register key's Ed25519 signature over `canonical(checkpoint)`, in base64 |
-| `register_key` | The register key's public key record, as `issuer_key` in `SPEC.md` section 9 |
-| `timestamps` | A list, as `SPEC.md` section 8, over the bytes `canonical({"checkpoint": <checkpoint>, "signature": <signature>})` |
+| `pq_signature` | `/2` only: the register key's ML-DSA-87 signature (FIPS 204, pure mode) over the same bytes, with the context string `MAR checkpoint` (14 ASCII bytes), in base64 |
+| `register_key` | The register key's public key record, as `issuer_key` in `SPEC.md` section 9: an Ed25519 record in `/1`, a composite `ed25519+ml-dsa-87` record in `/2` |
+| `timestamps` | A list, as `SPEC.md` section 8, over the bytes `canonical({"checkpoint": <checkpoint>, "signature": <signature>})`, or in `/2` `canonical({"checkpoint": <checkpoint>, "signature": <signature>, "pq_signature": <pq_signature>})` |
+
+A `/2` checkpoint counts only when both signatures verify under a composite key record on
+the reader's list. The register makes `/2` checkpoints once it holds the ML-DSA-87 half of a
+composite register key; until then, and for every checkpoint already made, the format is `/1`.
+A `/1` file is never rewritten, so a log may hold `/1` checkpoints followed by `/2` ones, and
+a reader accepts both.
 
 The register key signs checkpoints and nothing else. It is not an issuer key: a
 declaration signed with it is refused.
@@ -259,7 +280,7 @@ with the same entries: the root at the kept size must be the kept root.
 | Address | Content |
 |---|---|
 | `/keys/issuers/<fingerprint>.json` | The key record of an issuer whose declarations the register accepts |
-| `/keys/register/<fingerprint>.json` | The key record of a register key |
+| `/keys/register/<fingerprint>.json` | The key record of a register key: Ed25519, or composite (`ed25519+ml-dsa-87`) for `mar-checkpoint/2`. The older records stay, so older checkpoints still check |
 
 A reader decides for itself which issuer keys it trusts (`SPEC.md` section 11). The
 register's list is what the register accepted, not an instruction to a reader.

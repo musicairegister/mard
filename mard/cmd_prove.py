@@ -1,5 +1,5 @@
 # ruff: noqa: T201, RUF100
-"""Cut a proof about one work from a MARD 0.2 bundle.
+"""Cut a proof about one work from a MARD 0.3 bundle.
 
     python prove.py BUNDLE.json SORT_KEY [--out FILE]
 
@@ -27,7 +27,7 @@ def sort_key(text: str) -> str:
 
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     parser = argparse.ArgumentParser(prog=prog, description=__doc__.split("\n\n")[0])
-    parser.add_argument("bundle", help="a MARD 0.2 bundle (.json)")
+    parser.add_argument("bundle", help="a MARD 0.3 bundle (.json)")
     parser.add_argument("sort_key", help="iswc:T... or local:<id>, or a bare ISWC")
     parser.add_argument("--out", help="write the proof here (default: standard output)")
     args = parser.parse_args(argv)

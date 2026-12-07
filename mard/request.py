@@ -20,8 +20,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from .bundle import (
     Signer,
-    check_key_record,
-    fingerprint,
+    check_any_key_record,
     signed_file_bytes,
     verify_bundle,
 )
@@ -30,6 +29,13 @@ from .declaration import exact
 
 SUBMISSION_FORMAT = "mar-submission/1"
 REQUEST_LINE = b"MARD publish request 1\n"
+
+
+def signed_of(declaration: Mapping[str, Any], document: Mapping[str, Any]) -> bytes:
+    """The signed declaration file of a bundle, whichever version it is."""
+    return signed_file_bytes(
+        declaration, document["signature"], document.get("pq_signature")
+    )
 
 
 def request_message(signed_sha256: str) -> bytes:
@@ -43,9 +49,9 @@ def submission(document: Mapping[str, Any], signer: Signer) -> dict[str, Any]:
     """A submission of a bundle, its publish request signed by ``signer``,
     which must hold the key that signed the declaration."""
     declaration = verify_bundle(document)
-    if declaration["issuer"]["signing_key"] != fingerprint(signer.public_key_raw):
+    if check_any_key_record(document["issuer_key"])[0] != signer.public_key_raw:
         raise MardError("the declaration was signed with another key than this one")
-    signed_sha256 = sha256_hex(signed_file_bytes(declaration, document["signature"]))
+    signed_sha256 = sha256_hex(signed_of(declaration, document))
     signature = signer.sign(request_message(signed_sha256))
     made = {
         "format": SUBMISSION_FORMAT,
@@ -67,11 +73,9 @@ def check_submission(document: Any) -> dict[str, Any]:
     message = request_message(request["signed_sha256"])
     declaration = verify_bundle(doc["bundle"])
     bundle = doc["bundle"]
-    if request["signed_sha256"] != sha256_hex(
-        signed_file_bytes(declaration, bundle["signature"])
-    ):
+    if request["signed_sha256"] != sha256_hex(signed_of(declaration, bundle)):
         raise MardError("the request is for another declaration than the bundle's")
-    raw = check_key_record(bundle["issuer_key"])
+    raw = check_any_key_record(bundle["issuer_key"])[0]
     signature = b64decode(request["signature"], "the request's signature", 64)
     try:
         Ed25519PublicKey.from_public_bytes(raw).verify(signature, message)

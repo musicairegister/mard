@@ -1,4 +1,4 @@
-# MARD 0.2: specification
+# MARD 0.3: specification
 
 Editor: James Nash, [TrackForge](https://trackforge.studio).
 
@@ -6,6 +6,9 @@ MARD (Music AI Rights Declaration) is a file format in which a rights holder say
 their musical works may be used for AI training and data mining. This document is the
 normative text. `README.md` is the introduction; `vectors/` holds test vectors every
 implementation must reproduce.
+
+This is version 0.3. A 0.3 declaration carries two signatures, Ed25519 and the
+post-quantum ML-DSA-87. 0.2 files stay valid; section 12.1 says what changed.
 
 The words "must" and "must not" are requirements. A file that breaks one is not a MARD
 file, and a checker must refuse it.
@@ -74,14 +77,14 @@ A JSON object with exactly these members.
 
 | Member | Type | Meaning |
 |---|---|---|
-| `format` | `"mard/0.2"` | |
+| `format` | `"mard/0.3"`, or `"mard/0.2"` in a 0.2 file | The version. A 0.3 checker reads both; nothing else in the declaration differs between them |
 | `declaration_id` | uuid | Chosen by the issuer, never reused |
 | `stream` | 1 to 128 of `A-Z a-z 0-9 . _ ~ -` | An opaque identifier, the same on every declaration from this declarant through this issuer |
 | `supersedes` | uuid or null | The stream's previous declaration, which this one replaces. Never its own `declaration_id` |
 | `status` | `"active"` or `"withdrawn"` | |
 | `declared_at` | instant | When the declarant confirmed it, as the issuer states it |
 | `declarant` | object | Section 4.1 |
-| `issuer` | object | `name` text(1..200) and `signing_key`, the hash of the issuer's raw 32-byte Ed25519 public key |
+| `issuer` | object | `name` text(1..200) and `signing_key`, the fingerprint of the issuer's key record: in 0.2 the hash of the raw 32-byte Ed25519 public key, in 0.3 the composite fingerprint of section 9 |
 | `authority` | object | `territories`: a list, either `["world"]` or one or more country codes in the ISO 3166-1 alpha-2 form (two capital letters), ascending, none repeated. A checker checks the form, not that a code is assigned |
 | `catalog_default` | object or null | Section 4.2 |
 | `licensing_route` | object | Section 4.3 |
@@ -205,15 +208,30 @@ shown to be absent, without showing the others.
    `SHA-256(0x01 || hash(first k) || hash(the rest))`, k being the largest power of two
    smaller than n.
 
-## 7. Signature and the signed file
+## 7. Signatures and the signed file
 
-The issuer signs `canonical(declaration)` with Ed25519. The signature (64 bytes) is
-written in base64.
+**0.3.** The issuer signs `canonical(declaration)` twice, with two keys:
+
+- `signature`: Ed25519 (64 bytes), as in 0.2.
+- `pq_signature`: ML-DSA-87 (FIPS 204, pure mode, 4,627 bytes), over the same bytes, with
+  the context string `MARD declaration`: these 16 ASCII bytes and nothing else.
+
+Both are written in base64. A 0.3 declaration is signed with both, and a checker accepts
+it only when both verify, under the one composite key record of section 9. A file with
+either signature missing, wrong, or made with another context fails. So the file stays
+unforgeable as long as either algorithm holds.
 
 The **signed declaration file** is exactly the bytes
-`canonical({"declaration": <declaration>, "signature": <signature>})`. Timestamps are
-over these bytes, so the file can be saved and checked with tools the issuer does not
-run.
+`canonical({"declaration": <declaration>, "signature": <signature>, "pq_signature":
+<pq_signature>})`. Timestamps are over these bytes, so the file can be saved and checked
+with tools the issuer does not run.
+
+**0.2.** The issuer signs `canonical(declaration)` with Ed25519 only. The signed declaration
+file is exactly the bytes `canonical({"declaration": <declaration>, "signature":
+<signature>})`, and a 0.2 file has no `pq_signature`.
+
+A 0.3 declaration must be signed under a composite key record, and a 0.2 declaration under
+an Ed25519 key record (section 9). A checker refuses any other pairing.
 
 ## 8. Timestamps
 
@@ -235,20 +253,33 @@ What a declarant downloads and may publish. A JSON object with exactly:
 
 | Member | |
 |---|---|
-| `format` | `"mard-bundle/0.2"` |
+| `format` | `"mard-bundle/0.3"`, or `"mard-bundle/0.2"` in a 0.2 file |
 | `declaration` | Section 4 |
 | `signature` | Section 7 |
-| `issuer_key` | The issuer's public key record: `algorithm` (`"ed25519"`), `public_key` (base64 of the raw 32 bytes), `fingerprint` (its hash, equal to `issuer.signing_key`), `holder` text(1..200) and `valid_from` (date). An issuer may add members of its own; a checker ignores them |
+| `pq_signature` | Section 7. In a 0.3 bundle only; a 0.2 bundle must not have it |
+| `issuer_key` | The issuer's public key record, in one of two kinds (below). An issuer may add members of its own; a checker ignores them |
 | `works` | A list of `{"salt", "sort_key", "work"}`, in the order of section 6 |
 | `timestamps` | Section 8 |
+
+A key record is one of:
+
+- **Ed25519** (for 0.2 files): `algorithm` (`"ed25519"`), `public_key` (base64 of the raw 32
+  bytes), `fingerprint` (the SHA-256 of those 32 bytes, equal to `issuer.signing_key`),
+  `holder` text(1..200) and `valid_from` (date).
+- **Composite** (for 0.3 files): `algorithm` (`"ed25519+ml-dsa-87"`), `public_key` (base64
+  of the raw 32-byte Ed25519 key), `pq_public_key` (base64 of the raw 2,592-byte ML-DSA-87
+  key), `fingerprint` (the SHA-256 of the Ed25519 raw bytes followed by the ML-DSA-87 raw
+  bytes, equal to `issuer.signing_key`), `holder` and `valid_from`. One fingerprint binds
+  both keys, so a declaration names both by naming one.
 
 The bundle's own layout (indentation, member order) carries no meaning; a checker
 recomputes every canonical form.
 
 ## 10. Proofs for one work
 
-A JSON object with exactly `format` (`"mard-proof/0.2"`), `declaration`, `signature`,
-`issuer_key`, `timestamps` and `proof`.
+A JSON object with exactly `format` (`"mard-proof/0.3"`, or `"mard-proof/0.2"` for a 0.2
+file), `declaration`, `signature`, `pq_signature` (0.3 only), `issuer_key`, `timestamps`
+and `proof`.
 
 **Inclusion.** `proof` is `{"type": "inclusion", "leaf_index", "leaf": {"salt",
 "sort_key", "work"}, "audit_path"}`. `audit_path` is the list of hashes of RFC 6962
@@ -276,20 +307,44 @@ not listed, and a rights holder may have declared nothing.
 
 ## 11. Trust, and replacing a declaration
 
-A checker takes a list of issuer keys it trusts, as key records (section 9). A signature
-by a key that is not on the list fails, and a checker decides this before it reports
-anything about the file as passed: anyone can sign a file that names any declarant, so
-a checker must not show what such a file says. The issuer a checker names is the holder
-on the reader's own list, not the name the file gives itself. A key record's `valid_from` must not be after
-the day of `declared_at`. An issuer that retires a key publishes its fingerprint, a day
-and a reason; from then on a checker accepts a declaration signed with it only when a
-timestamp dates the signed file before that day.
+A checker takes a list of issuer keys it trusts, as key records of either kind (section
+9). A signature by a key that is not on the list fails. So does a 0.3 file whose composite
+record differs from the one on the list in either public key. A checker decides this before
+it reports anything about the file as passed: anyone can sign a file that names any
+declarant, so a checker must not show what such a file says. The issuer a checker names is
+the holder on the reader's own list, not the name the file gives itself. A key record's
+`valid_from` must not be after the day of `declared_at`.
+
+An issuer that retires a key publishes its fingerprint, a day and a reason; from then on a
+checker accepts a declaration signed with it only when a timestamp dates the signed file
+before that day. This holds for both kinds of record: a composite key is retired by its
+composite fingerprint. A timestamp dates a file before the day even if a retired key has
+since been broken, which is why files signed before a retirement stay valid.
+
+A checker reports each of a 0.3 file's two signatures on its own line. It reports a 0.2 file
+as carrying an Ed25519 signature only, and does not fail it for that.
 
 A later declaration in the same `stream` replaces an earlier one, and names it in
 `supersedes`. A file cannot show that it is the latest. A checker working offline must
 say that it has not checked for a later declaration.
 
-## 12. Changes from draft 0.1
+## 12. Changes from earlier versions
+
+### 12.1 Changes from 0.2
+
+0.3 changes the signature and nothing else. The declaration's `format` is `mard/0.3` and
+the bundle's `mard-bundle/0.3`; every other member of the declaration is as in 0.2. A 0.3
+file carries a second signature, `pq_signature` (ML-DSA-87), beside the Ed25519 one, and is
+signed under a composite key record (`ed25519+ml-dsa-87`) whose fingerprint covers both
+public keys. The signed declaration file includes `pq_signature`. Section 7 gives the
+rules, and section 9 the key record.
+
+0.2 files remain valid and are checked exactly as before, under an Ed25519 key record. A 0.3
+checker reports one as carrying an Ed25519 signature only; that is a note, not a failure. A
+0.2 checker does not read a 0.3 file. A publish request (`mar-submission/1`) is unchanged: it
+is signed with the Ed25519 key.
+
+### 12.2 Changes from draft 0.1
 
 0.1 files (`trackforge-ai-rights-declaration/0.1`) are not MARD files. 0.2 adds the
 declarant, issuer, authority, licensing route and attestations; lists only works with

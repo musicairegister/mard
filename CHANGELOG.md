@@ -8,6 +8,39 @@ specification of each published version stays at its own address,
 new examples or fixes to the tools, are listed under the version they belong to, with
 their date. How to propose a change: `CONTRIBUTING.md`.
 
+## 0.3
+
+Specification: <https://musicairegister.org/mard/0.3/>. Schema:
+<https://musicairegister.org/mard/0.3/schema.json>.
+
+### 7 December 2026
+
+- MARD 0.3 adds a post-quantum signature beside Ed25519 and changes nothing else. A 0.3
+  declaration has `format` `mard/0.3` and a bundle `mard-bundle/0.3`. The issuer signs the
+  declaration's canonical bytes with Ed25519 (`signature`, as before) and with ML-DSA-87
+  (FIPS 204, pure mode, context `MARD declaration`; the new `pq_signature`), under a new
+  composite key record (`algorithm` `ed25519+ml-dsa-87`, with `pq_public_key`; its
+  fingerprint is the SHA-256 of the two raw public keys one after the other). The signed
+  declaration file holds both signatures, and timestamps cover it. A checker accepts a 0.3
+  file only when both signatures verify, and reports each. Proofs for one work cut from a
+  0.3 bundle are `mard-proof/0.3`. Specification sections 4, 7, 9, 10, 11 and 12.1.
+- 0.2 files remain valid and check exactly as before; a 0.3 checker reports that they carry
+  an Ed25519 signature only. `mar-submission/1` publish requests are unchanged.
+- The tools: `mard sign` (`sign.py`) makes a 0.3 file when given `--pq-seed` with a composite
+  key record, and still makes a 0.2 file with an Ed25519 key alone; `keygen --post-quantum`
+  makes the composite key. `verify.py` and `check.html` check both signatures. `check.html`
+  checks ML-DSA-87 through WebCrypto where the browser offers it and otherwise reports it as
+  not checked, which is not a failure. `mard` 0.3.0 needs `cryptography` 48 or later, the
+  first release with ML-DSA in a working backend.
+- `schema.json` accepts both versions. New examples and test vectors (`examples/0.3/`,
+  `examples/test-keys-0.3/`, `vectors/vectors-0.3.json`, `vectors/invalid-0.3.json`, made by
+  `vectors/make_0_3.py`) use fixed test keys, never a real issuer's. Every 0.2 vector is
+  unchanged.
+- TrackForge's composite AI rights key (`83bd7d73…`, Ed25519 and ML-DSA-87) joins the
+  trusted issuer keys beside its Ed25519 key (`674606f7…`): in `keys/`, in the `mard`
+  package and in `check.html`'s built-in list, which now holds both. The Music AI Register's
+  composite checkpoint key (`342673d6…`) joins `keys/register/`.
+
 ## 0.2
 
 Specification: <https://musicairegister.org/mard/0.2/>. Schema:

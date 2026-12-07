@@ -1,9 +1,9 @@
 """Building, signing and checking a MARD declaration and its bundle (SPEC.md
 sections 7 to 9).
 
-The issuer signs the declaration's canonical bytes with Ed25519. Timestamps
-are over the signed declaration file: the canonical bytes of the declaration
-with its signature. A bundle adds the issuer's key record and the listed works.
+The issuer signs the declaration's canonical bytes with Ed25519 (and, in a
+0.3 file, with ML-DSA-87 as well: see ``pq``). Timestamps are over the signed
+declaration file: the canonical bytes of the declaration with its signatures. A bundle adds the issuer's key record and the listed works.
 Checking here is of the file against itself; whether the issuer's key is one
 the reader trusts, and what Bitcoin says, is the verifier's job. Nothing here
 reads a file, a database or the network.
@@ -33,10 +33,19 @@ from .canonical import (
 )
 from .declaration import (
     FORMAT,
+    FORMAT_0_3,
     MAX_NAME,
     check_work_in,
     exact,
     validate_declaration,
+)
+from .pq import (
+    BUNDLE_FORMAT_0_3,
+    COMPOSITE,
+    SIGNED_KEYS_0_3,
+    check_both,
+    check_composite_record,
+    is_v03,
 )
 from .tree import check_order, commitment, ordered, validate_record
 
@@ -76,6 +85,15 @@ def key_record(
     }
 
 
+def check_any_key_record(record: Any) -> tuple[bytes, bytes | None]:
+    """The raw Ed25519 key of an ``ed25519`` or ``ed25519+ml-dsa-87`` key
+    record, and the raw ML-DSA-87 key of a composite one (else None)."""
+    if isinstance(record, dict) and record.get("algorithm") == COMPOSITE:
+        ed, pq = check_composite_record(record)
+        return ed, pq
+    return check_key_record(record), None
+
+
 def check_key_record(record: Any) -> bytes:
     """The raw public key of a key record. An issuer's own extra members are
     left alone."""
@@ -108,6 +126,7 @@ def build_declaration(
     attestations: Sequence[Mapping[str, Any]] = (),
     territories: Sequence[str] = ("world",),
     status: str = "active",
+    declaration_format: str = FORMAT,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """The unsigned declaration and its works in tree order, validated. Every
     string is put into NFC first."""
@@ -115,7 +134,7 @@ def build_declaration(
     declaration = validate_declaration(
         nfc(
             {
-                "format": FORMAT,
+                "format": declaration_format,
                 "declaration_id": declaration_id,
                 "stream": stream,
                 "supersedes": supersedes,
@@ -154,9 +173,17 @@ def sign(declaration: Mapping[str, Any], signer: Signer) -> str:
     return b64encode(signature)
 
 
-def signed_file_bytes(declaration: Mapping[str, Any], signature: str) -> bytes:
-    """The signed declaration file: the exact bytes a timestamp is for."""
-    return canonical({"declaration": dict(declaration), "signature": signature})
+def signed_file_bytes(
+    declaration: Mapping[str, Any],
+    signature: str,
+    pq_signature: str | None = None,
+) -> bytes:
+    """The signed declaration file: the exact bytes a timestamp is for. A 0.3
+    file holds its ML-DSA-87 signature too."""
+    signed = {"declaration": dict(declaration), "signature": signature}
+    if pq_signature is not None:
+        signed["pq_signature"] = pq_signature
+    return canonical(signed)
 
 
 def opentimestamps(proof: bytes) -> dict[str, str]:
@@ -193,17 +220,21 @@ def check_signed(document: Mapping[str, Any]) -> dict[str, Any]:
     key record is the issuer's key, the signature verifies and each
     OpenTimestamps proof is for the signed file."""
     d = validate_declaration(document["declaration"])
-    raw = check_key_record(document["issuer_key"])
-    if d["issuer"]["signing_key"] != fingerprint(raw):
-        raise MardError("the key record is not the declaration's signing key")
-    signature = b64decode(document["signature"], "the signature", 64)
-    try:
-        Ed25519PublicKey.from_public_bytes(raw).verify(signature, canonical(d))
-    except InvalidSignature as exc:
-        raise MardError("the signature does not verify") from exc
-    check_timestamps(
-        document["timestamps"], signed_file_bytes(d, document["signature"])
-    )
+    if is_v03(document.get("format")) != (d["format"] == FORMAT_0_3):
+        raise MardError("the declaration's format is not the file's version")
+    if d["format"] == FORMAT_0_3:
+        check_both(document, d)
+    else:
+        raw = check_key_record(document["issuer_key"])
+        if d["issuer"]["signing_key"] != fingerprint(raw):
+            raise MardError("the key record is not the declaration's signing key")
+        signature = b64decode(document["signature"], "the signature", 64)
+        try:
+            Ed25519PublicKey.from_public_bytes(raw).verify(signature, canonical(d))
+        except InvalidSignature as exc:
+            raise MardError("the signature does not verify") from exc
+    signed = signed_file_bytes(d, document["signature"], document.get("pq_signature"))
+    check_timestamps(document["timestamps"], signed)
     return d
 
 
@@ -213,24 +244,31 @@ def bundle(
     issuer_key: Mapping[str, Any],
     records: Sequence[Mapping[str, Any]],
     timestamps: Sequence[Mapping[str, Any]],
+    pq_signature: str | None = None,
 ) -> dict[str, Any]:
-    """The file a declarant downloads and may publish."""
-    return {
-        "format": BUNDLE_FORMAT,
+    """The file a declarant downloads and may publish: a 0.3 bundle when it
+    is given an ML-DSA-87 signature."""
+    made = {
+        "format": BUNDLE_FORMAT if pq_signature is None else BUNDLE_FORMAT_0_3,
         "declaration": dict(declaration),
         "signature": signature,
         "issuer_key": dict(issuer_key),
         "works": [dict(r) for r in records],
         "timestamps": [dict(t) for t in timestamps],
     }
+    if pq_signature is not None:
+        made["pq_signature"] = pq_signature
+    return made
 
 
 def verify_bundle(document: Any) -> dict[str, Any]:
     """The declaration of a bundle, once it is signed by the key it carries
     and its works are exactly the ones the signed root commits to."""
     canonical(document)  # the whole file: NFC, no lone surrogate, whole numbers
-    doc = exact(document, SIGNED_KEYS | {"format", "works"}, "the bundle")
-    if doc["format"] != BUNDLE_FORMAT:
+    is_03 = isinstance(document, dict) and document.get("format") == BUNDLE_FORMAT_0_3
+    keys = SIGNED_KEYS_0_3 if is_03 else SIGNED_KEYS
+    doc = exact(document, keys | {"format", "works"}, "the bundle")
+    if doc["format"] not in (BUNDLE_FORMAT, BUNDLE_FORMAT_0_3):
         raise MardError(f"this is not a {BUNDLE_FORMAT} file")
     d = check_signed(doc)
     if not isinstance(doc["works"], list):

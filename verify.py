@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a MARD 0.2 file: signature, issuer key, works, timestamp.
+"""Check a MARD 0.3 file: signature, issuer key, works, timestamp.
 
     python verify.py FILE [--trusted-keys DIR] [--bitcoin-explorer URL] [--export DIR]
 

@@ -1,27 +1,32 @@
 <p align="center">
-  <a href="https://musicairegister.org/mard/"><img src="https://raw.githubusercontent.com/musicairegister/mard/main/.github/banner.png" alt="MARD: Music AI Rights Declaration, version 0.2. An open, signed file format." width="100%"></a>
+  <a href="https://musicairegister.org/mard/"><img src="https://raw.githubusercontent.com/musicairegister/mard/main/.github/banner.png" alt="MARD: Music AI Rights Declaration, version 0.3. An open, signed file format." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="https://pypi.org/project/mard/"><img src="https://img.shields.io/pypi/v/mard?label=pypi&color=111111" alt="mard on PyPI"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-111111" alt="Python 3.11 or later">
   <a href="https://github.com/musicairegister/mard/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-111111" alt="Licence: Apache 2.0"></a>
-  <a href="https://musicairegister.org/mard/0.2/"><img src="https://img.shields.io/badge/spec-0.2-111111" alt="Specification version 0.2"></a>
+  <a href="https://musicairegister.org/mard/0.3/"><img src="https://img.shields.io/badge/spec-0.3-111111" alt="Specification version 0.3"></a>
 </p>
 
 <p align="center">
-  <a href="https://musicairegister.org/mard/0.2/"><b>Specification</b></a> ·
+  <a href="https://musicairegister.org/mard/0.3/"><b>Specification</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#checking-a-file"><b>Check a file</b></a> ·
   <a href="https://musicairegister.org"><b>Music AI Register</b></a>
 </p>
 
-# MARD: Music AI Rights Declaration (version 0.2)
+# MARD: Music AI Rights Declaration (version 0.3)
 
 MARD is a small open file format. In a MARD file a rights holder says how their musical
 works may be used for AI training and data mining, an issuer signs what they said, and a
 timestamp shows when the signed file existed. Anyone can check a file with the tools
 here, without asking the issuer or anyone else.
+
+Version 0.3 signs every declaration twice, with Ed25519 and with the post-quantum
+ML-DSA-87 (FIPS 204), and a checker accepts a file only when both signatures verify. The
+file stays unforgeable as long as either algorithm holds. 0.2 files remain valid and are
+checked as before; the report says they carry an Ed25519 signature only.
 
 The [Music AI Register](https://musicairegister.org) is one place MARD files are kept. The format
 does not depend on it: anyone may issue, host and check MARD files.
@@ -68,7 +73,7 @@ Digital Single Market Directive.
 pip install mard
 ```
 
-This gives you the `mard` command (Python 3.11 or later; the one dependency is `cryptography`):
+This gives you the `mard` command (Python 3.11 or later; the one dependency is `cryptography`, version 48 or later):
 
 ```
 mard verify examples/reserved.json --trusted-keys examples/test-keys
@@ -94,7 +99,7 @@ and `python sign.py` still work there with the same arguments.
 | `sign.py` | A reference signer: issue declarations with your own key |
 | `prove.py` | Cuts a proof about one work out of a bundle |
 | `mard/` | The format as a small Python library (also the installable `mard` package), used by the three tools |
-| `examples/` | Example files, signed with the test key in `examples/test-keys/` |
+| `examples/` | Example files, signed with the test keys in `examples/test-keys/` (0.2) and `examples/test-keys-0.3/` (0.3) |
 | `vectors/` | Test vectors: values every implementation must reproduce, and files every checker must refuse |
 | `keys/` | The default list of trusted issuer keys |
 | `CHANGELOG.md` | Every change, with its date |
@@ -104,7 +109,9 @@ and `python sign.py` still work there with the same arguments.
 ## Checking a file
 
 **In a browser.** Open `check.html` and choose the file. The page says where it was
-loaded from and how to check the page itself. It sends nothing anywhere.
+loaded from and how to check the page itself. It sends nothing anywhere. It checks the
+ML-DSA-87 signature of a 0.3 file only in a browser that offers that algorithm; elsewhere it
+says so, which is not a failure, and `verify.py` checks it.
 
 **On the command line** (Python 3.11 or later):
 
@@ -119,8 +126,9 @@ python verify.py examples/reserved.json --trusted-keys examples/test-keys
 The checker confirms that:
 
 1. the file follows the format;
-2. the signature is by the key the file names, and that key is on your list of trusted
-   issuer keys (`keys/` by default; `--trusted-keys` for your own list). This is decided
+2. the signature is by the key the file names (for a 0.3 file, both the Ed25519 and the
+   ML-DSA-87 signature, each reported on its own line, under a composite key record), and
+   that key is on your list of trusted issuer keys (`keys/` by default; `--trusted-keys` for your own list). This is decided
    first. Anyone can sign a file that names any declarant, so for a key that is not on
    your list the checker reports nothing as passed and does not show what the file
    says. The issuer it names is the holder on your own list;
@@ -176,6 +184,18 @@ once your key record (the `.json` file `keygen` wrote) is on their list of trust
 If a list of writers was given, `sign.py` writes it with its salts to a separate file
 that must stay private: showing it later proves what the list was.
 
+To sign MARD 0.3, with both keys, make a composite key and give the seed of its ML-DSA-87
+key too (`keygen --post-quantum` writes the seed to `pq-seed.b64`; keep it private like the
+PEM). Without `--pq-seed` the signer still produces a 0.2 file with an Ed25519 key:
+
+```bash
+python sign.py keygen --holder "Example Songs Ltd" --out my-key --post-quantum
+```
+
+```bash
+python sign.py sign examples/sign-input.json --key my-key/issuer-key.pem --key-record my-key/<fingerprint>.json --pq-seed my-key/pq-seed.b64 --out declaration.mard.json
+```
+
 To publish on the Music AI Register once your key is on its list, make a submission and
 send it:
 
@@ -204,8 +224,9 @@ the declarant.
 
 ## Version
 
-0.2 replaces the 0.1 draft (`trackforge-ai-rights-declaration/0.1`), which these tools
-do not read. `SPEC.md` section 12 lists what changed.
+0.3 adds the post-quantum signature to 0.2 and changes nothing else; 0.2 files remain
+valid. `SPEC.md` section 12.1 lists what changed. 0.2 replaced the 0.1 draft
+(`trackforge-ai-rights-declaration/0.1`), which these tools do not read (section 12.2).
 
 ## Licence
 

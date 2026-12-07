@@ -25,6 +25,7 @@ from .canonical import (
 )
 
 FORMAT = "mard/0.2"
+FORMAT_0_3 = "mard/0.3"
 TREE = "rfc6962-sha256"
 #: The DDEX allowed value set 12 UseType names, word for word.
 USE_TYPES = (
@@ -210,7 +211,7 @@ def _check_statement(d: dict[str, Any]) -> None:
 def validate_declaration(declaration: Any) -> dict[str, Any]:
     """The declaration, or ``MardError`` naming what does not follow the format."""
     d = exact(declaration, _DECLARATION, "the declaration")
-    _need(d["format"] == FORMAT, "format")
+    _need(d["format"] in (FORMAT, FORMAT_0_3), "format")
     _need(is_uuid(d["declaration_id"]), "declaration_id")
     stream = d["stream"]
     _need(isinstance(stream, str) and bool(_STREAM.fullmatch(stream)), "stream")

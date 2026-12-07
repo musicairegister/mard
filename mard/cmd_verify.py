@@ -1,4 +1,4 @@
-"""Check a MARD 0.2 file: signature, issuer key, works, timestamp.
+"""Check a MARD 0.2 or 0.3 file: signature(s), issuer key, works, timestamp.
 
     python verify.py FILE [--trusted-keys DIR] [--bitcoin-explorer URL] [--export DIR]
 
@@ -10,6 +10,9 @@ that ship with the tools), with retirements in retired/<fingerprint>.json.
 A declaration is dated evidence of a public, machine-readable reservation. It does
 not stop anyone training a model, and its legal effect on a party who never looked
 at it is untested.
+
+A 0.3 file passes only when both its Ed25519 and its ML-DSA-87 signature verify,
+under a composite key record on your trusted list; a 0.2 file is checked as before.
 
 Exit codes: 0 every check passed; 1 a check failed; 3 nothing failed but something
 could not be checked. Requires Python 3.11+ and ``cryptography``.
@@ -45,14 +48,14 @@ def load(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     kind = doc.get("format") if isinstance(doc, dict) else None
     if kind == OLD_FORMAT:
         raise mard.MardError(
-            "this is a 0.1 draft file; MARD 0.2 tools do not read draft files"
+            "this is a 0.1 draft file; MARD 0.3 tools do not read draft files"
         )
-    if kind == mard.BUNDLE_FORMAT:
+    if kind in (mard.BUNDLE_FORMAT, mard.BUNDLE_FORMAT_0_3):
         shown = {"declaration": mard.verify_bundle(doc), "type": "bundle"}
         return doc, {**shown, "works": doc["works"]}
-    if kind == mard.PROOF_FORMAT:
+    if kind in (mard.PROOF_FORMAT, mard.PROOF_FORMAT_0_3):
         return doc, mard.verify_proof(doc)
-    raise mard.MardError("this is not a MARD 0.2 bundle or proof file")
+    raise mard.MardError("this is not a MARD 0.2 or 0.3 bundle or proof file")
 
 
 def report_structure(
@@ -64,7 +67,18 @@ def report_structure(
         "PASS",
         f"format {doc['format']}" + (f", {count} works" if kind == "bundle" else ""),
     )
-    report.line("PASS", f"the signature by key {key} checks")
+    if shown["declaration"]["format"] == mard.FORMAT_0_3:
+        report.line("PASS", f"the Ed25519 signature by key {key} checks")
+        report.line(
+            "PASS", f"the ML-DSA-87 (post-quantum) signature by key {key} checks"
+        )
+    else:
+        report.line("PASS", f"the signature by key {key} checks")
+        report.line(
+            "NOTE",
+            "this file carries an Ed25519 signature only: it has no post-quantum "
+            "(ML-DSA-87) signature",
+        )
     if kind == "bundle":
         report.line("PASS", "the works are the ones the signed declaration commits to")
         return
@@ -77,7 +91,7 @@ def trusted_keys(folder: Path, report: Report) -> dict[str, dict[str, Any]]:
     for path in sorted(folder.glob("*.json")):
         try:
             record = mard.parse_json(path.read_bytes())
-            mard.check_key_record(record)
+            mard.check_any_key_record(record)
         except (OSError, mard.MardError) as exc:
             report.line("NOTE", f"ignored {path.name} in the trusted keys: {exc}")
             continue
@@ -97,7 +111,10 @@ def trusted_record(
     shown, until the key is one the reader trusts."""
     key = doc["issuer_key"]
     trusted = trusted_keys(folder, report).get(key["fingerprint"])
-    if trusted is None or trusted["public_key"] != key["public_key"]:
+    if trusted is None or any(
+        trusted.get(name) != key.get(name)
+        for name in ("algorithm", "public_key", "pq_public_key")
+    ):
         report.line(
             "FAIL",
             f"signed by a key that is not on your trusted list (key {key['fingerprint']})",
@@ -164,7 +181,8 @@ def retirement(
 def export(doc: dict[str, Any], d: dict[str, Any], folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     name = f"{d['declaration_id']}.mard-signed.json"
-    (folder / name).write_bytes(mard.signed_file_bytes(d, doc["signature"]))
+    signed = mard.signed_file_bytes(d, doc["signature"], doc.get("pq_signature"))
+    (folder / name).write_bytes(signed)
     written = [name]
     proofs = [t for t in doc["timestamps"] if t["type"] == "opentimestamps"]
     for number, entry in enumerate(proofs, 1):
@@ -228,7 +246,7 @@ def run(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None, prog: str | None = None) -> int:
     parser = argparse.ArgumentParser(prog=prog, description=__doc__.split("\n\n")[0])
-    parser.add_argument("file", help="a MARD 0.2 bundle or proof (.json)")
+    parser.add_argument("file", help="a MARD 0.2 or 0.3 bundle or proof (.json)")
     parser.add_argument("--trusted-keys", default=str(KEYS))
     parser.add_argument("--bitcoin-explorer", default="", metavar="URL")
     parser.add_argument("--export", metavar="DIR")

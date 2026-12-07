@@ -12,6 +12,7 @@ from typing import Any
 from .bundle import SIGNED_KEYS, check_signed, verify_bundle
 from .canonical import MardError, canonical, is_hash, is_salt, sha256_hex
 from .declaration import check_work_in, exact
+from .pq import PROOF_FORMAT_0_3, SIGNED_KEYS_0_3, is_v03
 from .tree import (
     audit_path,
     is_sort_key,
@@ -71,9 +72,13 @@ def prove(bundle_document: Mapping[str, Any], sort_key: str) -> dict[str, Any]:
             "left": _neighbour(after - 1, records, leaves),
             "right": _neighbour(after, records, leaves),
         }
+    if is_v03(bundle_document["format"]):
+        fmt, signed_keys = PROOF_FORMAT_0_3, SIGNED_KEYS_0_3
+    else:
+        fmt, signed_keys = PROOF_FORMAT, SIGNED_KEYS
     return {
-        "format": PROOF_FORMAT,
-        **{name: bundle_document[name] for name in sorted(SIGNED_KEYS)},
+        "format": fmt,
+        **{name: bundle_document[name] for name in sorted(signed_keys)},
         "proof": proof,
     }
 
@@ -136,8 +141,10 @@ def verify_proof(document: Any) -> dict[str, Any]:
     """What a proof file shows, once it checks: its ``type``, the
     ``sort_key``, the ``work`` (None for absence) and the ``declaration``."""
     canonical(document)  # the whole file: NFC, no lone surrogate, whole numbers
-    doc = exact(document, SIGNED_KEYS | {"format", "proof"}, "the proof file")
-    if doc["format"] != PROOF_FORMAT:
+    is_03 = isinstance(document, dict) and document.get("format") == PROOF_FORMAT_0_3
+    keys = SIGNED_KEYS_0_3 if is_03 else SIGNED_KEYS
+    doc = exact(document, keys | {"format", "proof"}, "the proof file")
+    if doc["format"] not in (PROOF_FORMAT, PROOF_FORMAT_0_3):
         raise MardError(f"this is not a {PROOF_FORMAT} file")
     d = check_signed(doc)
     kind = doc["proof"].get("type") if isinstance(doc["proof"], dict) else None
