@@ -26,13 +26,16 @@ published and when.
 
 The register refuses a new declaration under an issuer key from the day the key is retired.
 A retirement is the key's retirement record, `keys/retired/<fingerprint>.json` beside the
-key record, in the form the rating key endorses (the one `rating_status_keygen.py --kind
-ai-rights --retire` writes; see `keys/README.md`); its `date` is the first day (UTC) the
-key is retired. A declaration is refused when that day is on or before the day the register
-logs it (the log's own clock, section 5). A retirement record that does not check is
-ignored, and the key stays as it is. Declarations published before the retirement stay
-published: a reader decides what a retired key's files are worth with their timestamps
-(`SPEC.md` section 11).
+key record. It takes the same form as a [status key retirement
+record](https://github.com/trackforgehq/trackforge-rating/blob/main/spec/status.md#retirement-record)
+in TrackForge's public rating record, with `format` set to
+`trackforge-ai-rights-key-retirement/1`, and is endorsed the same way, with `endorsed_by`
+naming TrackForge's Ed25519 rating key. Its `date` is the first day (UTC) the key is
+retired. A declaration is refused when that day is on or before the day the register logs
+it (the log's own clock, section 5). A retirement record that does not check is ignored,
+and the key stays as it is. Declarations published before the retirement stay published: a
+reader decides what a retired key's files are worth with their timestamps (`SPEC.md`
+section 11).
 
 Declarations of one `stream` form a chain through `supersedes`. A stream's **current**
 declaration is the published one that no other published declaration of the stream

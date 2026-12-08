@@ -13,6 +13,12 @@ their date. How to propose a change: `CONTRIBUTING.md`.
 Specification: <https://musicairegister.org/mard/0.3/>. Schema:
 <https://musicairegister.org/mard/0.3/schema.json>.
 
+### 8 December 2026
+
+- `REGISTER.md` section 1 now gives the form of an issuer key's retirement record, with a
+  link to the published format it follows. Clearer wording; no change to what the register
+  accepts.
+
 ### 7 December 2026
 
 - MARD 0.3 adds a post-quantum signature beside Ed25519 and changes nothing else. A 0.3
